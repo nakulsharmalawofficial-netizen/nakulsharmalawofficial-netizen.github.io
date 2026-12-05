@@ -1,0 +1,19 @@
+# Nakul Sharma, Advocate
+
+> Educational legal guides on law and procedure in Delhi, India.
+
+## Practice areas
+- [Banking, DRT & SARFAESI](https://nakulsharmalawofficial-netizen.github.io/practice/banking-drt-sarfaesi/): Securitisation applications, recovery proceedings, OTS disputes and appeals before DRT and DRAT.
+- [Consumer Disputes](https://nakulsharmalawofficial-netizen.github.io/practice/consumer-disputes/): Complaints and appeals before District, State and National Consumer Commissions.
+- [Insolvency & Company Law (NCLT / NCLAT)](https://nakulsharmalawofficial-netizen.github.io/practice/insolvency-nclt-nclat/): IBC applications, claims, company petitions and appeals.
+- [Customs, Excise & Indirect Tax](https://nakulsharmalawofficial-netizen.github.io/practice/indirect-tax-customs-excise/): Show-cause notices, adjudication and appeals before CESTAT.
+- [Civil Litigation](https://nakulsharmalawofficial-netizen.github.io/practice/civil-litigation/): Recovery suits, property disputes, injunctions and execution in Delhi courts.
+- [Criminal Law](https://nakulsharmalawofficial-netizen.github.io/practice/criminal-law/): Bail, cheque bounce (Section 138 NI Act), quashing and trials under BNS / BNSS.
+- [Writs & Constitutional Matters](https://nakulsharmalawofficial-netizen.github.io/practice/high-court-writs/): Writ petitions before the Delhi High Court and SLPs before the Supreme Court.
+
+## Guides
+- [How to File a Consumer Complaint in Delhi: Step-by-Step Guide](https://nakulsharmalawofficial-netizen.github.io/insights/how-to-file-a-consumer-complaint-in-delhi-step-by-step-guide/): If a product is defective or a service is deficient, you can file a complaint before a Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019.
+- [How to Reply to a SARFAESI Section 13(2) Demand Notice](https://nakulsharmalawofficial-netizen.github.io/insights/how-to-reply-to-a-sarfaesi-section-13-2-demand-notice/): A Section 13(2) notice is a bank's formal demand that you repay your entire outstanding loan within 60 days, failing which it can take possession of the secured property without going to court.
+- [Cheque Bounce Case Under Section 138 NI Act: Complete Procedure in Delhi](https://nakulsharmalawofficial-netizen.github.io/insights/cheque-bounce-case-under-section-138-ni-act-complete-procedure-in-delhi/): When a cheque given to repay a debt is returned unpaid for "insufficient funds" or a similar reason, the payee can start a criminal case under Section 138 of the Negotiable Instruments Act, 1881.
+- [Company Owes Me Money: Can I File Insolvency Under IBC Section 9?](https://nakulsharmalawofficial-netizen.github.io/insights/company-owes-me-money-can-i-file-insolvency-under-ibc-section-9/): If a company owes you money for goods supplied or services rendered, you are an "operational creditor" and can file an application under Section 9 of the Insolvency and Bankruptcy Code, 2016 (IBC) before the National Company Law Tribunal (NCLT).
+- [Anticipatory Bail Under BNSS Section 482: How It Works](https://nakulsharmalawofficial-netizen.github.io/insights/anticipatory-bail-under-bnss-section-482-how-it-works/): Anticipatory bail is a direction that, if you are arrested in a particular case, you will be released on bail.
