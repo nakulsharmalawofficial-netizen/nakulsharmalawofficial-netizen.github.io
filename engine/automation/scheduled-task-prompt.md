@@ -42,6 +42,15 @@ Repository: nakulsharmalawofficial-netizen/nakulsharmalawofficial-netizen.github
    outdated by a new judgment or amendment you find; if so, correct it, set its
    `updated:` date to today, and list the change in the PR body.
 
+2b. Also write a Hindi version of the same article (Hindi version): save it as
+   engine/content/approved/hi/<same slug>.md, with the same front-matter keys,
+   the same slug, practice_area and dates, and a Hindi title, description,
+   summary, keywords and FAQs. Follow the style of the existing files in
+   engine/content/approved/hi/: simple Hindi as spoken in Delhi, English legal
+   terms in brackets where people search them (for example "चेक बाउंस
+   (Section 138 NI Act)"), 600–1,000 words, the same verified facts and no new
+   ones. Quote any YAML value that contains a colon.
+
 3. Save it as engine/content/inbox/<slug>.md, then from engine/ run:
    `python pipeline.py import`, then `python pipeline.py approve <slug>`
    (free mode: this only writes a social prompt file; delete that prompt file),
@@ -57,7 +66,7 @@ Repository: nakulsharmalawofficial-netizen/nakulsharmalawofficial-netizen.github
 5. Create branch `article/<slug>`, commit everything (engine/ and the website
    files at the repository root), push it, and open a pull request to main titled
    "Review: <article title>". In the PR body, in simple Hindi, write: a 3-line
-   summary of the article, the list of facts the advocate must verify (with the
+   summary of the article (and note that a Hindi version is included), the list of facts the advocate must verify (with the
    source URL you used for each), and "Merge करने पर लेख website पर live हो जाएगा।"
 
 6. Do NOT merge, approve or push to main. Do NOT post anything on social media.

@@ -8,17 +8,20 @@
 {%- set url = b.site_url.rstrip('/') ~ a.url -%}
 <article class="wrap narrow article">
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a> › <a href="/insights/">Guides</a> › <a href="/practice/{{ a.practice_area }}/">{{ a.area_name }}</a>
+    {% if lang == 'hi' %}<a href="/hi/">{{ t.home }}</a> › <a href="/hi/">{{ t.guides }}</a> › <span>{{ a.area_name }}</span>
+    {% else %}<a href="/">Home</a> › <a href="/insights/">Guides</a> › <a href="/practice/{{ a.practice_area }}/">{{ a.area_name }}</a>{% endif %}
   </nav>
   <h1>{{ a.title }}</h1>
-  <p class="meta byline">By <a href="/about/">{{ b.name }}</a>, {{ b.title }} ·
+  {% if lang == 'hi' and a.en_url %}<p class="alt-lang"><a href="{{ a.en_url }}" hreflang="en" lang="en">Read this guide in English →</a></p>
+  {% elif lang != 'hi' and a.hi_url %}<p class="alt-lang"><a href="{{ a.hi_url }}" hreflang="hi" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>{% endif %}
+  <p class="meta byline">{{ t.by }} <a href="/about/">{{ t.name or b.name }}</a>, {{ t.title or b.title }} ·
     <time datetime="{{ a.date }}">{{ a.date_human }}</time>
-    {%- if a.updated and a.updated != a.date %} · Updated <time datetime="{{ a.updated }}">{{ a.updated_human }}</time>{% endif %}
-    · {{ (a.words / 220)|round(0, 'ceil')|int }} min read</p>
+    {%- if a.updated and a.updated != a.date %} · {{ t.updated }} <time datetime="{{ a.updated }}">{{ a.updated_human }}</time>{% endif %}
+    · {{ (a.words / 220)|round(0, 'ceil')|int }} {{ t.min_read }}</p>
 
   {% if a.toc %}
   <details class="onpage" open>
-    <summary>On this page</summary>
+    <summary>{{ t.on_page }}</summary>
     {{ a.toc|safe }}
   </details>
   {% endif %}
@@ -26,25 +29,23 @@
   <div class="prose">{{ a.html|safe }}</div>
 
   <div class="share" aria-label="Share this guide">
-    <span class="share-label">Found this useful? Share it with someone who needs it:</span>
+    <span class="share-label">{{ t.share }}</span>
     <a class="chip" href="https://wa.me/?text={{ (a.title ~ ' ' ~ url)|urlencode }}" rel="noopener" target="_blank">WhatsApp</a>
     <a class="chip" href="https://twitter.com/intent/tweet?text={{ a.title|urlencode }}&amp;url={{ url|urlencode }}" rel="noopener" target="_blank">X</a>
     <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
-    <button class="chip" type="button" data-copy="{{ url }}">Copy link</button>
+    <button class="chip" type="button" data-copy="{{ url }}" data-copied="{{ t.copied }}">{{ t.copy_link }}</button>
     <button class="chip" type="button" data-share="{{ url }}" hidden>Share…</button>
   </div>
 
   <aside class="author">
-    <p class="meta">About the author</p>
-    <p><strong><a href="/about/">{{ b.name }}</a></strong> is an {{ b.title|lower }} practising in {{ b.primary_city }}.
-    He writes these guides to explain law and procedure in plain English.</p>
+    <p class="meta">{{ t.author_h }}</p>
+    <p><strong><a href="/about/">{{ t.name or b.name }}</a></strong> {{ t.author }}</p>
   </aside>
-  <p class="fine">This guide explains the law in general terms as on {{ (a.updated or a.date) }} and is not legal
-  advice. Laws and judgments change; for advice on your specific facts, consult an advocate.</p>
+  <p class="fine">{{ t.fine.format(d=(a.updated_human or a.date_human)) }}</p>
 
   {% if related %}
   <section class="block related">
-    <h2>Related guides</h2>
+    <h2>{{ t.related }}</h2>
     <div class="list">{% for a in related %}{% include "_article_row.html" %}{% endfor %}</div>
   </section>
   {% endif %}

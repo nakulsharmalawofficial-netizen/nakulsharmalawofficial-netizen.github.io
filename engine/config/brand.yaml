@@ -25,6 +25,9 @@ social:
   youtube: ""
   instagram: ""
 
+# IndexNow (Bing, Yandex and others): the site serves /<key>.txt so search engines accept pings.
+indexnow_key: "ec7d2648c33a7a6c7c304f4c681afe64"
+
 primary_city: "Delhi"
 language: "English"
 languages_spoken: ["English", "Hindi"]
@@ -43,27 +46,35 @@ forums:
 practice_areas:
   - slug: banking-drt-sarfaesi
     name: "Banking, DRT & SARFAESI"
+    name_hi: "बैंकिंग, DRT और SARFAESI"
     summary: "Securitisation applications, recovery proceedings, OTS disputes and appeals before DRT and DRAT."
   - slug: consumer-disputes
     name: "Consumer Disputes"
+    name_hi: "उपभोक्ता विवाद (Consumer)"
     summary: "Complaints and appeals before District, State and National Consumer Commissions."
   - slug: insolvency-nclt-nclat
     name: "Insolvency & Company Law (NCLT / NCLAT)"
+    name_hi: "दिवाला और कंपनी कानून (NCLT)"
     summary: "IBC applications, claims, company petitions and appeals."
   - slug: indirect-tax-customs-excise
     name: "Customs, Excise & Indirect Tax"
+    name_hi: "कस्टम्स, एक्साइज़ और अप्रत्यक्ष कर"
     summary: "Show-cause notices, adjudication and appeals before CESTAT."
   - slug: civil-litigation
     name: "Civil Litigation"
+    name_hi: "दीवानी मुकदमे (Civil)"
     summary: "Recovery suits, property disputes, injunctions and execution in Delhi courts."
   - slug: criminal-law
     name: "Criminal Law"
+    name_hi: "फ़ौजदारी कानून (Criminal)"
     summary: "Bail, cheque bounce (Section 138 NI Act), quashing and trials under BNS / BNSS."
   - slug: family-matrimonial-law
     name: "Family & Matrimonial Law"
+    name_hi: "परिवार और वैवाहिक कानून"
     summary: "Divorce, mutual-consent petitions, maintenance and related proceedings before Delhi Family Courts."
   - slug: high-court-writs
     name: "Writs & Constitutional Matters"
+    name_hi: "रिट याचिकाएँ (High Court)"
     summary: "Writ petitions before the Delhi High Court and SLPs before the Supreme Court."
 
 # ── Cost controls ──────────────────────────────────────────────

@@ -1,7 +1,9 @@
 {%- set base = b.site_url.rstrip('/') -%}
 {%- set og_img = base ~ (og_image|default('/static/og/default.png')) -%}
 <!doctype html>
-<html lang="en-IN">
+{%- if lang == 'hi' -%}{%- set sw = (a.en_url if a is defined and a.en_url else '/') -%}
+{%- else -%}{%- set sw = (a.hi_url if a is defined and a.hi_url else hi_home|default('')) -%}{%- endif -%}
+<html lang="{{ t.html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,12 +12,14 @@
   <meta name="author" content="{{ b.name }}">
   <meta name="robots" content="{{ robots|default('index, follow, max-image-preview:large') }}">
   <link rel="canonical" href="{{ base }}{{ path }}">
+  {% for hl, href in alternates|default([]) %}<link rel="alternate" hreflang="{{ hl }}" href="{{ href }}">
+  {% endfor %}
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/static/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <meta name="theme-color" content="#1f3a5f">
   <meta property="og:site_name" content="{{ b.name }}, {{ b.title }}">
-  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale" content="{{ 'hi_IN' if lang == 'hi' else 'en_IN' }}">
   <meta property="og:title" content="{{ og_title|default(title) }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:type" content="{% block ogtype %}website{% endblock %}">
@@ -33,7 +37,7 @@
   <meta name="twitter:image" content="{{ og_img }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600{% if lang == 'hi' %}&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600{% endif %}&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
   <link rel="alternate" type="application/rss+xml" title="{{ b.name }}: legal guides" href="/feed.xml">
   {% for s in schema|default([]) %}<script type="application/ld+json">{{ s|tojson_ld|safe }}</script>
@@ -43,12 +47,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="brand" href="/">{{ b.name }}<span>{{ b.title }} · {{ b.primary_city }}</span></a>
+      <a class="brand" href="{{ '/hi/' if lang == 'hi' else '/' }}">{{ b.name }}<span>{{ t.title or b.title }} · {{ t.city or b.primary_city }}</span></a>
       <nav aria-label="Main">
-        <a href="/insights/"{% if path.startswith('/insights/') %} aria-current="page"{% endif %}>Guides</a>
-        <a href="/practice-areas/"{% if path.startswith('/practice') %} aria-current="page"{% endif %}>Practice areas</a>
-        <a href="/about/"{% if path == '/about/' %} aria-current="page"{% endif %}>About</a>
-        <a href="/contact/"{% if path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+        <a href="{{ '/hi/' if lang == 'hi' else '/insights/' }}"{% if path.startswith('/insights/') or path.startswith('/hi/') %} aria-current="page"{% endif %}>{{ t.guides }}</a>
+        <a href="/practice-areas/"{% if path.startswith('/practice') %} aria-current="page"{% endif %}>{{ t.areas }}</a>
+        <a href="/about/"{% if path == '/about/' %} aria-current="page"{% endif %}>{{ t.about }}</a>
+        <a href="/contact/"{% if path == '/contact/' %} aria-current="page"{% endif %}>{{ t.contact }}</a>
+        {% if sw %}<a class="lang-switch" href="{{ sw }}" hreflang="{{ 'en' if lang == 'hi' else 'hi' }}" lang="{{ 'en' if lang == 'hi' else 'hi' }}" title="{{ t.switch_title }}">{{ t.switch_label }}</a>{% endif %}
       </nav>
     </div>
   </header>
@@ -59,18 +64,17 @@
     <div class="wrap foot-grid">
       <div>
         <p class="foot-name"><strong>{{ b.name }}</strong>, {{ b.title }} · {{ b.primary_city }}</p>
-        <p class="fine">Plain-English guides on law and procedure in Delhi’s courts and tribunals.</p>
+        <p class="fine">{{ t.foot_tag }}</p>
         {% set links = b.social|default({}) %}
         {% if links.values()|select|list %}
         <p class="social">{% if links.x %}<a href="{{ links.x }}" rel="me noopener">X (Twitter)</a>{% endif %}{% if links.linkedin %}<a href="{{ links.linkedin }}" rel="me noopener">LinkedIn</a>{% endif %}{% if links.youtube %}<a href="{{ links.youtube }}" rel="me noopener">YouTube</a>{% endif %}{% if links.instagram %}<a href="{{ links.instagram }}" rel="me noopener">Instagram</a>{% endif %}</p>
         {% endif %}
       </div>
       <nav class="foot-links" aria-label="Practice areas">
-        {% for a in areas %}<a href="/practice/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}
+        {% for ar in areas %}<a href="/practice/{{ ar.slug }}/">{{ ar.name_hi if lang == 'hi' and ar.name_hi else ar.name }}</a>{% endfor %}
       </nav>
       <div class="foot-legal">
-        <p class="fine">The content on this website is for general information only and does not
-        constitute legal advice or solicitation. Read the full <a href="/disclaimer/">disclaimer</a>.</p>
+        <p class="fine">{{ t.foot_disc }} <a href="/disclaimer/">{{ t.disclaimer }}</a>.</p>
         <p class="fine">© {{ year }} {{ b.name }} · <a href="/feed.xml">RSS</a></p>
       </div>
     </div>
@@ -79,19 +83,16 @@
   <!-- Bar Council of India entry disclaimer -->
   <div id="bci" class="bci" role="dialog" aria-modal="true" aria-labelledby="bci-h" hidden>
     <div class="bci-box">
-      <h2 id="bci-h">Disclaimer</h2>
-      <p>The Bar Council of India does not permit advocates to solicit work or advertise.
-      By clicking “I agree”, you acknowledge that:</p>
+      <h2 id="bci-h">{{ t.bci_h }}</h2>
+      <p>{{ t.bci_p }}</p>
       <ul>
-        <li>there has been no advertisement, solicitation, invitation or inducement of any sort by
-        {{ b.name }} or anyone on his behalf to solicit work through this website;</li>
-        <li>you wish to gain more information about {{ b.name }} for your own information and use;</li>
-        <li>the information on this website is not legal advice, and no advocate–client relationship
-        is created by using it.</li>
+        <li>{{ t.bci_1.format(n=(t.name or b.name)) }}</li>
+        <li>{{ t.bci_2.format(n=(t.name or b.name)) }}</li>
+        <li>{{ t.bci_3 }}</li>
       </ul>
       <div class="bci-actions">
-        <button id="bci-ok" class="btn" type="button">I agree</button>
-        <a class="btn ghost" href="https://www.google.com">Leave site</a>
+        <button id="bci-ok" class="btn" type="button">{{ t.agree }}</button>
+        <a class="btn ghost" href="https://www.google.com">{{ t.leave }}</a>
       </div>
     </div>
   </div>
@@ -107,7 +108,7 @@
       document.querySelectorAll("[data-copy]").forEach(function (b) {
         b.addEventListener("click", function () {
           var u = b.getAttribute("data-copy");
-          function done() { var t = b.textContent; b.textContent = "Link copied"; setTimeout(function () { b.textContent = t; }, 1800); }
+          function done() { var t = b.textContent; b.textContent = b.getAttribute("data-copied") || "Link copied"; setTimeout(function () { b.textContent = t; }, 1800); }
           if (navigator.clipboard) { navigator.clipboard.writeText(u).then(done, function () {}); }
         });
       });

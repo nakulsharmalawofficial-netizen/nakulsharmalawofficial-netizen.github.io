@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">एडवोकेट · दिल्ली</p>
+    <h1>एडवोकेट नकुल शर्मा</h1>
+    <p class="lede">दिल्ली हाई कोर्ट, ज़िला और फ़ैमिली कोर्ट, और DRT व उपभोक्ता आयोग जैसे ट्रिब्यूनलों में प्रैक्टिस करने वाले
+    एडवोकेट। यहाँ कानून की बातें आसान हिंदी में हैं: किसी नोटिस का क्या मतलब है, कौन-सी समय-सीमा लागू होती है और प्रक्रिया कैसे चलती है।</p>
+    <div class="cta-row">
+      <a class="btn" href="#guides">हिंदी गाइड पढ़ें</a>
+      <a class="btn ghost" href="/" hreflang="en" lang="en">English website</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="guides">
+  <h2>हिंदी में कानूनी गाइड</h2>
+  <div class="grid guides">
+    {% for a in articles %}
+    <a class="card guide" href="{{ a.url }}">
+      <p class="meta">{{ a.area_name }}</p>
+      <h3>{{ a.title }}</h3>
+      {% if a.summary %}<p>{{ a.summary }}</p>{% endif %}
+      <span class="more">पूरी गाइड पढ़ें →</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="fine">ये गाइड सामान्य जानकारी के लिए हैं, कानूनी सलाह नहीं। अपने मामले के लिए किसी एडवोकेट से सलाह लें।</p>
+</section>
+{% endblock %}

@@ -115,6 +115,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 .related h2 { margin-top: 1.2em; }
 
+/* Hindi */
+html:lang(hi) body { font-family: "Noto Sans Devanagari", var(--sans); line-height: 1.8; }
+html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3 { font-family: "Noto Serif Devanagari", var(--serif); line-height: 1.4; letter-spacing: 0; }
+.alt-lang { margin: -4px 0 10px; font-size: .92rem; }
+.lang-switch { border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; }
+
 /* Footer */
 .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 24px; }
 .foot-name { margin-top: 0; }

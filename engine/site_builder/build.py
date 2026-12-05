@@ -44,27 +44,70 @@ def md_with_toc(text: str) -> tuple[str, str]:
     return html, toc
 
 
-def human_date(iso: str) -> str:
+HI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+
+
+def human_date(iso: str, lang: str = "en") -> str:
     try:
         d = datetime.strptime(str(iso)[:10], "%Y-%m-%d")
     except ValueError:
         return str(iso)
+    if lang == "hi":
+        return f"{d.day} {HI_MONTHS[d.month - 1]} {d.year}"
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
+# ── UI strings (English / Hindi) ──────────────────────────────────────────────
+UI = {
+    "en": {"lang": "en", "html_lang": "en-IN", "guides": "Guides", "areas": "Practice areas", "about": "About",
+           "contact": "Contact", "by": "By", "updated": "Updated", "min_read": "min read", "on_page": "On this page",
+           "share": "Found this useful? Share it with someone who needs it:", "copy_link": "Copy link", "copied": "Link copied",
+           "home": "Home", "related": "Related guides", "author_h": "About the author",
+           "switch_label": "हिंदी", "switch_title": "इस पेज को हिंदी में पढ़ें",
+           "author": "is an advocate practising in Delhi. He writes these guides to explain law and procedure in plain English.",
+           "fine": "This guide explains the law in general terms as on {d} and is not legal advice. Laws and judgments change; for advice on your specific facts, consult an advocate.",
+           "foot_tag": "Plain-English guides on law and procedure in Delhi’s courts and tribunals.",
+           "foot_disc": "The content on this website is for general information only and does not constitute legal advice or solicitation. Read the full",
+           "disclaimer": "disclaimer", "bci_h": "Disclaimer",
+           "bci_p": "The Bar Council of India does not permit advocates to solicit work or advertise. By clicking “I agree”, you acknowledge that:",
+           "bci_1": "there has been no advertisement, solicitation, invitation or inducement of any sort by {n} or anyone on his behalf to solicit work through this website;",
+           "bci_2": "you wish to gain more information about {n} for your own information and use;",
+           "bci_3": "the information on this website is not legal advice, and no advocate–client relationship is created by using it.",
+           "agree": "I agree", "leave": "Leave site", "name": None, "title": None, "city": None},
+    "hi": {"lang": "hi", "html_lang": "hi-IN", "guides": "गाइड", "areas": "प्रैक्टिस क्षेत्र", "about": "परिचय",
+           "contact": "संपर्क", "by": "लेखक", "updated": "अपडेट", "min_read": "मिनट", "on_page": "इस पेज पर",
+           "share": "उपयोगी लगा? जिसे ज़रूरत हो, उसके साथ शेयर करें:", "copy_link": "लिंक कॉपी करें", "copied": "लिंक कॉपी हो गया",
+           "home": "होम", "related": "इससे जुड़ी गाइड", "author_h": "लेखक के बारे में",
+           "switch_label": "English", "switch_title": "Read this page in English",
+           "author": "दिल्ली में प्रैक्टिस करने वाले एडवोकेट हैं। वे ये गाइड कानून और प्रक्रिया को आसान भाषा में समझाने के लिए लिखते हैं।",
+           "fine": "यह गाइड {d} तक के कानून को सामान्य रूप से समझाती है और कानूनी सलाह नहीं है। कानून और फ़ैसले बदलते रहते हैं; अपने मामले के लिए किसी एडवोकेट से सलाह लें।",
+           "foot_tag": "दिल्ली की अदालतों और ट्रिब्यूनलों के कानून और प्रक्रिया पर आसान भाषा में गाइड।",
+           "foot_disc": "इस वेबसाइट की सामग्री सिर्फ़ सामान्य जानकारी के लिए है; यह कानूनी सलाह या काम माँगना (solicitation) नहीं है। पूरा पढ़ें:",
+           "disclaimer": "डिस्क्लेमर", "bci_h": "डिस्क्लेमर",
+           "bci_p": "बार काउंसिल ऑफ़ इंडिया वकीलों को विज्ञापन करने या काम माँगने की अनुमति नहीं देती। “मैं सहमत हूँ” पर क्लिक करके आप मानते हैं कि:",
+           "bci_1": "{n} या उनकी ओर से किसी ने भी इस वेबसाइट के ज़रिए कोई विज्ञापन, निमंत्रण या काम माँगने का प्रयास नहीं किया है;",
+           "bci_2": "आप अपनी जानकारी के लिए स्वयं {n} के बारे में जानना चाहते हैं;",
+           "bci_3": "इस वेबसाइट की जानकारी कानूनी सलाह नहीं है, और इसके उपयोग से कोई एडवोकेट–क्लाइंट संबंध नहीं बनता।",
+           "agree": "मैं सहमत हूँ", "leave": "साइट छोड़ें", "name": "नकुल शर्मा", "title": "एडवोकेट", "city": "दिल्ली"},
+}
+
+
 # ── Content ───────────────────────────────────────────────────────────────────
-def load_articles() -> list[dict]:
+def load_articles(lang: str = "en") -> list[dict]:
     arts = []
-    for p in APPROVED.glob("*.md"):
+    folder = APPROVED if lang == "en" else APPROVED / lang
+    prefix = "/insights/" if lang == "en" else f"/{lang}/insights/"
+    for p in sorted(folder.glob("*.md")):
         meta, body = read_md(p)
+        meta["lang"] = lang
         meta["html"], meta["toc"] = md_with_toc(body)
-        meta["url"] = f"/insights/{meta['slug']}/"
+        meta["url"] = f"{prefix}{meta['slug']}/"
         meta["words"] = len(body.split())
         meta["date"] = str(meta.get("date", ""))
         meta["updated"] = str(meta.get("updated") or "")
-        meta["date_human"] = human_date(meta["date"])
-        meta["updated_human"] = human_date(meta["updated"]) if meta["updated"] else ""
-        meta["og_image"] = f"/static/og/{meta['slug']}.png"
+        meta["date_human"] = human_date(meta["date"], lang)
+        meta["updated_human"] = human_date(meta["updated"], lang) if meta["updated"] else ""
+        meta["og_image"] = f"/static/og/{'' if lang == 'en' else lang + '-'}{meta['slug']}.png"
         arts.append(meta)
     return sorted(arts, key=lambda a: (a["date"], a["updated"]), reverse=True)
 
@@ -185,33 +228,40 @@ def _wrap(draw, text: str, font, width: int) -> list[str]:
     return lines
 
 
-def og_card(path: Path, b: dict, kicker: str, title: str, foot: str) -> None:
-    """1200×630 share image: dark navy card, brass rule, serif title."""
+def og_card(path: Path, b: dict, kicker: str, title: str, foot: str, lang: str = "en") -> bool:
+    """1200×630 share image: dark navy card, brass rule, serif title. Returns False if not made."""
     try:
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, features
     except ImportError:
-        return
+        return False
+    if lang == "hi" and not features.check("raqm"):
+        return False  # Devanagari needs complex text shaping; fall back to the English card
+    serif = "NotoSerifDevanagari_600SemiBold.ttf" if lang == "hi" else "SourceSerif4_600SemiBold.ttf"
+    sans = "NotoSansDevanagari_600SemiBold.ttf" if lang == "hi" else "Inter_600SemiBold.ttf"
+    byline = (f"एडवोकेट {UI['hi']['name']} · {UI['hi']['city']}" if lang == "hi"
+              else f"{b['name']}, {b['title']} · {b['primary_city']}")
     W, H, M = 1200, 630, 80
     img = Image.new("RGB", (W, H), NAVY)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, 14, H], fill=BRASS)
-    d.text((M, 70), kicker.upper(), font=_font("Inter_600SemiBold.ttf", 26), fill=BRASS)
-    size = 66
+    d.text((M, 70), kicker.upper(), font=_font(sans, 26), fill=BRASS)
+    size = 66 if lang == "en" else 60
     while size > 40:
-        f = _font("SourceSerif4_600SemiBold.ttf", size)
+        f = _font(serif, size)
         lines = _wrap(d, title, f, W - 2 * M)
-        if len(lines) <= 4:
+        if len(lines) <= (4 if lang == "en" else 3):
             break
         size -= 4
     y = 135
     for line in lines[:5]:
         d.text((M, y), line, font=f, fill=INK)
-        y += int(size * 1.22)
+        y += int(size * (1.22 if lang == "en" else 1.45))
     d.line([(M, H - 120), (W - M, H - 120)], fill=(60, 70, 88), width=2)
-    d.text((M, H - 98), f"{b['name']}, {b['title']} · {b['primary_city']}", font=_font("Inter_600SemiBold.ttf", 28), fill=INK)
+    d.text((M, H - 100), byline, font=_font(sans, 28), fill=INK)
     d.text((M, H - 58), foot, font=_font("Inter_500Medium.ttf", 22), fill=MUTED)
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, "PNG", optimize=True)
+    return True
 
 
 def favicons(static: Path) -> None:
@@ -251,14 +301,30 @@ def main() -> None:
 
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape())
     env.filters["tojson_ld"] = lambda d: json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
-    articles = load_articles()
+    articles = load_articles("en")
+    articles_hi = load_articles("hi")
     areas = {a["slug"]: a for a in b["practice_areas"]}
     for a in articles:
         a["area_name"] = areas.get(a.get("practice_area"), {}).get("name", "")
+    for a in articles_hi:
+        ar = areas.get(a.get("practice_area"), {})
+        a["area_name"] = ar.get("name_hi") or ar.get("name", "")
+    en_by_slug = {a["slug"]: a for a in articles}
+    hi_by_slug = {a["slug"]: a for a in articles_hi}
+    for a in articles:
+        a["hi_url"] = hi_by_slug[a["slug"]]["url"] if a["slug"] in hi_by_slug else ""
+    for a in articles_hi:
+        a["en_url"] = en_by_slug[a["slug"]]["url"] if a["slug"] in en_by_slug else ""
+
+    def alternates(en_path: str, hi_path: str) -> list[tuple[str, str]]:
+        if not (en_path and hi_path):
+            return []
+        return [("en-IN", base + en_path), ("hi-IN", base + hi_path), ("x-default", base + en_path)]
 
     x_url = (b.get("social") or {}).get("x") or ""
     css = (HERE / "static" / "style.css").read_bytes()
-    common = dict(b=b, year=date.today().year, areas=b["practice_areas"],
+    common = dict(b=b, year=date.today().year, areas=b["practice_areas"], t=UI["en"], lang="en",
+                  hi_home="/hi/" if articles_hi else "",
                   x_handle=x_url.rstrip("/").rsplit("/", 1)[-1] if x_url else "",
                   asset_v=hashlib.sha1(css).hexdigest()[:8])
     urls: list[tuple[str, str]] = []   # (path, lastmod)
@@ -269,7 +335,7 @@ def main() -> None:
         else:
             out = DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(env.get_template(template).render(**common, path=path, **ctx), encoding="utf-8")
+        out.write_text(env.get_template(template).render(**{**common, "path": path, **ctx}), encoding="utf-8")
         if not out_file:
             urls.append((path, lastmod))
 
@@ -280,8 +346,13 @@ def main() -> None:
             "Plain-English guides on law and procedure in Delhi’s courts and tribunals", host)
     for a in articles:
         og_card(DIST / a["og_image"].lstrip("/"), b, f"Legal guide · {a['area_name']}", a["title"], host)
+    for a in articles_hi:
+        made = og_card(DIST / a["og_image"].lstrip("/"), b, f"कानूनी गाइड · {a['area_name']}", a["title"], host, lang="hi")
+        if not made:
+            a["og_image"] = en_by_slug[a["slug"]]["og_image"] if a["slug"] in en_by_slug else "/static/og/default.png"
 
     render("/", "index.html", lastmod=newest, articles=articles[:6],
+           alternates=alternates("/", "/hi/" if articles_hi else ""),
            schema=[person_schema(b), website_schema(b)],
            title=f"{b['name']}, {b['title']} in {b['primary_city']} | Legal Guides",
            description=b.get("home_description") or b["tagline"])
@@ -308,6 +379,7 @@ def main() -> None:
 
     for a in articles:
         render(a["url"], "article.html", lastmod=a["updated"] or a["date"], a=a,
+               alternates=alternates(a["url"], a["hi_url"]),
                schema=article_schema(b, a), og_image=a["og_image"],
                related=([x for x in articles if x is not a and x.get("practice_area") == a.get("practice_area")]
                         + [x for x in articles if x is not a and x.get("practice_area") != a.get("practice_area")])[:3],
@@ -326,10 +398,30 @@ def main() -> None:
                title=emeta.get("seo_title") or f"{area['name']} in Delhi | {b['name']}, {b['title']}",
                description=emeta.get("description") or area["summary"])
 
+    # ── Hindi section ──
+    if articles_hi:
+        hi = dict(t=UI["hi"], lang="hi")
+        newest_hi = max([a["updated"] or a["date"] for a in articles_hi], default="")
+        render("/hi/", "hi_index.html", lastmod=newest_hi, articles=articles_hi, **hi,
+               alternates=alternates("/", "/hi/"),
+               schema=[website_schema(b), breadcrumbs(b, [("होम", "/hi/")])],
+               title="एडवोकेट नकुल शर्मा, दिल्ली | कानूनी गाइड हिंदी में",
+               description="दिल्ली के एडवोकेट नकुल शर्मा की हिंदी गाइड: चेक बाउंस, FIR, ज़मानत, भरण-पोषण, तलाक और उपभोक्ता शिकायत की प्रक्रिया आसान भाषा में।")
+        for a in articles_hi:
+            sch = article_schema(b, a)
+            sch[0]["inLanguage"] = "hi-IN"
+            sch[-1] = breadcrumbs(b, [("होम", "/hi/"), (a["title"], a["url"])])
+            render(a["url"], "article.html", lastmod=a["updated"] or a["date"], a=a, **hi,
+                   alternates=alternates(a["en_url"], a["url"]),
+                   schema=sch, og_image=a["og_image"],
+                   related=[x for x in articles_hi if x is not a][:3],
+                   title=a.get("seo_title") or a["title"], og_title=a["title"],
+                   description=a.get("description", ""))
+
     render("/404.html", "404.html", out_file="404.html", articles=articles, robots="noindex",
            title=f"Page not found | {b['name']}", description="This page does not exist.")
 
-    write_seo_files(b, urls, articles)
+    write_seo_files(b, urls, articles, articles_hi)
     (DIST / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as-is
     print(f"Built {len(urls)} pages → {DIST}")
 
@@ -339,7 +431,7 @@ def flat(b: dict) -> dict:
             "email": b["contact"].get("email", ""), "phone": b["contact"].get("phone", "")}
 
 
-def write_seo_files(b: dict, urls: list[tuple[str, str]], articles: list[dict]) -> None:
+def write_seo_files(b: dict, urls: list[tuple[str, str]], articles: list[dict], articles_hi: list[dict] | None = None) -> None:
     base = b["site_url"].rstrip("/")
     items = "\n".join(
         f"  <url><loc>{base}{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>"
@@ -348,6 +440,8 @@ def write_seo_files(b: dict, urls: list[tuple[str, str]], articles: list[dict]) 
         f'<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n',
         encoding="utf-8")
+    if b.get("indexnow_key"):
+        (DIST / f"{b['indexnow_key']}.txt").write_text(b["indexnow_key"], encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /engine/\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
     # RSS feed — lets readers and aggregators follow new guides.
@@ -379,6 +473,9 @@ def write_seo_files(b: dict, urls: list[tuple[str, str]], articles: list[dict]) 
     lines += [f"- [{a['name']}]({base}/practice/{a['slug']}/): {a['summary']}" for a in b["practice_areas"]]
     lines += ["", "## Guides"]
     lines += [f"- [{a['title']}]({base}{a['url']}): {a.get('summary', '')}" for a in articles]
+    if articles_hi:
+        lines += ["", "## Guides in Hindi (हिंदी गाइड)"]
+        lines += [f"- [{a['title']}]({base}{a['url']}): {a.get('summary', '')}" for a in articles_hi]
     lines += ["", "## About", f"- [About {b['name']}]({base}/about/)", f"- [Contact]({base}/contact/)"]
     (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
