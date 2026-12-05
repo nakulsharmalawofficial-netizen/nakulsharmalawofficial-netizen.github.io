@@ -7,6 +7,7 @@ Shorts editor. Each video's caption ends with "Full guide: link in bio", which l
 the website.
 
 > BCI note: no "DM me", no "call me", no outcomes, no fees. Educate only.
+> BCI circular of 17 July 2026: never film in court premises or chambers, no robes or bands, never mention a client or case, no AI deepfakes.
 
 ---
 

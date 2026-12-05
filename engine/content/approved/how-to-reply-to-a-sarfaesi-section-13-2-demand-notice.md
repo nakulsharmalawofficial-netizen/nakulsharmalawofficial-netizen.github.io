@@ -2,6 +2,7 @@
 title: How to Reply to a SARFAESI Section 13(2) Demand Notice
 slug: how-to-reply-to-a-sarfaesi-section-13-2-demand-notice
 date: '2026-12-05'
+updated: '2026-12-05'
 practice_area: banking-drt-sarfaesi
 seo_title: How to Reply to a SARFAESI Section 13(2) Demand Notice
 description: A Section 13(2) notice is a bank's formal demand that you repay your
@@ -56,6 +57,8 @@ Not every loan is covered. Under **Section 31** of the Act, SARFAESI cannot be u
 - security over **agricultural land**;
 - where the amount due is **less than 20% of the principal and interest**;
 - loans where the amount is below the limits set by the Act and notifications (for example, small loans below ₹1 lakh).
+
+If the lender is an **NBFC** rather than a bank, check the minimum loan size as well. A 2021 government notification allows NBFCs with assets of ₹100 crore or more to use SARFAESI only for secured debts of **₹20 lakh or more**. Whether and how this applies to a particular lender, such as a housing finance company, depends on the notification covering it.
 
 Also check whether the bank actually holds a security interest in the asset it names, and whether the account was correctly classified as NPA under RBI norms. These are common grounds of objection.
 

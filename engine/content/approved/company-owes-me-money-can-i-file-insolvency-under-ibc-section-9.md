@@ -2,6 +2,7 @@
 title: 'Company Owes Me Money: Can I File Insolvency Under IBC Section 9?'
 slug: company-owes-me-money-can-i-file-insolvency-under-ibc-section-9
 date: '2026-12-05'
+updated: '2026-12-05'
 practice_area: insolvency-nclt-nclat
 seo_title: 'Company Owes Me Money: Can I File Insolvency Under IBC Section 9?'
 description: If a company owes you money for goods supplied or services rendered,
@@ -74,12 +75,14 @@ Evidence such as emails complaining about quality, short supply, or delay, sent 
 
 If the 10 days pass without payment or a genuine dispute, you can file under **Section 9** in the prescribed form. For companies with their registered office in Delhi, the application goes to the **NCLT, New Delhi**, which has several benches.
 
+**New since 26 May 2026:** under the **IBC (Amendment) Act, 2026**, an operational creditor must first submit the financial information about the debt to an **information utility** before filing a Section 9 application (amended **Section 215**). The NCLT is now required to pass an order on the application within **14 days**, or record reasons in writing if it cannot.
+
 Attach:
 
 - the demand notice and proof of delivery;
 - an affidavit that no notice of dispute was received;
 - invoices, agreements, purchase orders and ledger statements;
-- a certificate from your bank or a record from an information utility showing non-payment, where available.
+- the record of the debt filed with the information utility, and any bank statement showing non-payment.
 
 You may propose an Interim Resolution Professional, though it is not mandatory for operational creditors.
 
@@ -98,7 +101,7 @@ As an operational creditor, you usually have less say in the Committee of Credit
 
 ## Can the matter be settled after filing?
 
-Yes. The parties can settle before admission. After admission, the application can be withdrawn under **Section 12A** with the approval of 90% of the Committee of Creditors (or by the NCLT before the Committee is formed).
+Yes, and it is usually simplest to settle **before admission**. After admission, withdrawal is governed by **Section 12A**, which the 2026 amendment substituted: withdrawal needs the approval of **90% of the Committee of Creditors**, and it is allowed only in a defined window, after the Committee is formed and before resolution plans are invited.
 
 ## Frequently asked questions
 
@@ -123,4 +126,5 @@ Yes. An appeal lies to the NCLAT under Section 61 of the IBC within 30 days, ext
 - The default must be at least ₹1 crore.
 - A Section 8 demand notice is compulsory, and the company gets 10 days to respond.
 - A genuine dispute that existed before the notice will defeat the application.
+- Since 26 May 2026, file the debt with an information utility first; the NCLT must decide within 14 days or record reasons.
 - File within three years of default; Delhi companies go to NCLT, New Delhi.

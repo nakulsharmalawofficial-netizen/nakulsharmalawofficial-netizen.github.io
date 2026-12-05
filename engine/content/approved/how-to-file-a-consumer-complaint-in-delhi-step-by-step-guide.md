@@ -2,33 +2,32 @@
 title: 'How to File a Consumer Complaint in Delhi: Step-by-Step Guide'
 slug: how-to-file-a-consumer-complaint-in-delhi-step-by-step-guide
 date: '2026-12-05'
+updated: '2026-12-05'
 practice_area: consumer-disputes
 seo_title: 'How to File a Consumer Complaint in Delhi: Step-by-Step Guide'
 description: If a product is defective or a service is deficient, you can file a complaint
   before a Consumer Disputes Redressal Commission under the Consumer…
 keywords:
 - how to file consumer complaint delhi
-summary: If a product is defective or a service is deficient, you can file a complaint
-  before a Consumer Disputes Redressal Commission under the Consumer Protection Act,
-  2019.
+summary: If a product is defective or a service is deficient, you can file a complaint before
+  a Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019.
 faqs:
 - question: Do I need a lawyer to file a consumer complaint?
-  answer: No. You can file and argue your own complaint. In complex cases, such as
-    builder disputes or large insurance claims, many people choose to be represented
-    by an advocate.
+  answer: No. You can file and argue your own complaint. In complex cases, such as builder
+    disputes or large insurance claims, many people choose to be represented by an advocate.
 - question: Can I file against an online seller based in another state?
-  answer: Yes. Under Section 34(2) of the Consumer Protection Act, 2019, you can file
-    where you reside or personally work, so a Delhi resident can usually file in Delhi.
+  answer: Yes. Under Section 34(2) of the Consumer Protection Act, 2019, you can file where
+    you reside or personally work, so a Delhi resident can usually file in Delhi.
 - question: What if more than two years have passed?
-  answer: You can still file with an application for condonation of delay, explaining
-    why you could not file earlier. The Commission decides whether the reason is sufficient.
+  answer: You can still file with an application for condonation of delay, explaining why
+    you could not file earlier. The Commission decides whether the reason is sufficient.
 - question: Is the jurisdiction based on the compensation I claim?
-  answer: No. Since the 2021 rules, pecuniary jurisdiction depends on the value of
-    goods or services paid as consideration, not the amount of compensation claimed.
+  answer: No. Since the 2021 rules, pecuniary jurisdiction depends on the value of goods or
+    services paid as consideration, not the amount of compensation claimed.
 - question: Can I appeal if I lose?
-  answer: Yes. An appeal from a District Commission lies to the State Commission,
-    and from the State Commission to the National Commission, within the time limits
-    prescribed under the Act.
+  answer: Yes. An appeal from a District Commission lies to the State Commission within 45
+    days, and from the State Commission to the National Commission within 30 days. The appellant
+    generally has to deposit 50% of the amount ordered.
 sources: []
 ---
 
@@ -131,7 +130,7 @@ You can still file with an application for condonation of delay, explaining why 
 No. Since the 2021 rules, pecuniary jurisdiction depends on the value of goods or services paid as consideration, not the amount of compensation claimed.
 
 ### Can I appeal if I lose?
-Yes. An appeal from a District Commission lies to the State Commission, and from the State Commission to the National Commission, within the time limits prescribed under the Act.
+Yes. An appeal from a District Commission lies to the State Commission within 45 days (Section 41), and from the State Commission to the National Commission within 30 days (Section 51). The appellant generally has to deposit 50% of the amount ordered.
 
 ## Key takeaways
 

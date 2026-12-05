@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="wrap narrow block">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> › <a href="/practice-areas/">Practice areas</a>
+  </nav>
   <p class="eyebrow">Practice area</p>
   <h1>{{ area.name }}</h1>
   <p class="lede">{{ area.summary }}</p>
@@ -8,6 +11,7 @@
   <h2>Guides on this topic</h2>
   {% if articles %}
   <div class="list">{% for a in articles %}{% include "_article_row.html" %}{% endfor %}</div>
-  {% else %}<p class="muted">Guides on this topic are being prepared.</p>{% endif %}
+  {% else %}<p class="muted">Guides on this topic are being prepared. Meanwhile, see <a href="/insights/">all guides</a>.</p>{% endif %}
+  <p class="fine">This page describes the law in general terms and is not legal advice.</p>
 </section>
 {% endblock %}

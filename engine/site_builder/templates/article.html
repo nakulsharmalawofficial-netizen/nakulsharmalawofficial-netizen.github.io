@@ -1,23 +1,49 @@
 {% extends "base.html" %}
 {% block ogtype %}article{% endblock %}
+{% block ogextra %}<meta property="article:published_time" content="{{ a.date }}">
+  <meta property="article:modified_time" content="{{ a.updated or a.date }}">
+  <meta property="article:section" content="{{ a.area_name }}">
+  <meta property="article:author" content="{{ b.site_url.rstrip('/') }}/about/">{% endblock %}
 {% block main %}
+{%- set url = b.site_url.rstrip('/') ~ a.url -%}
 <article class="wrap narrow article">
-  <p class="meta"><a href="/practice/{{ a.practice_area }}/">{{ a.area_name }}</a> ·
-    <time datetime="{{ a.date }}">{{ a.date }}</time> · {{ (a.words / 220)|round(0, 'ceil')|int }} min read</p>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> › <a href="/insights/">Guides</a> › <a href="/practice/{{ a.practice_area }}/">{{ a.area_name }}</a>
+  </nav>
   <h1>{{ a.title }}</h1>
+  <p class="meta byline">By <a href="/about/">{{ b.name }}</a>, {{ b.title }} ·
+    <time datetime="{{ a.date }}">{{ a.date_human }}</time>
+    {%- if a.updated and a.updated != a.date %} · Updated <time datetime="{{ a.updated }}">{{ a.updated_human }}</time>{% endif %}
+    · {{ (a.words / 220)|round(0, 'ceil')|int }} min read</p>
+
+  {% if a.toc %}
+  <details class="onpage" open>
+    <summary>On this page</summary>
+    {{ a.toc|safe }}
+  </details>
+  {% endif %}
+
   <div class="prose">{{ a.html|safe }}</div>
 
+  <div class="share" aria-label="Share this guide">
+    <span class="share-label">Found this useful? Share it with someone who needs it:</span>
+    <a class="chip" href="https://wa.me/?text={{ (a.title ~ ' ' ~ url)|urlencode }}" rel="noopener" target="_blank">WhatsApp</a>
+    <a class="chip" href="https://twitter.com/intent/tweet?text={{ a.title|urlencode }}&amp;url={{ url|urlencode }}" rel="noopener" target="_blank">X</a>
+    <a class="chip" href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
+    <button class="chip" type="button" data-copy="{{ url }}">Copy link</button>
+    <button class="chip" type="button" data-share="{{ url }}" hidden>Share…</button>
+  </div>
+
   <aside class="author">
-    <p class="meta">Written by</p>
-    <p><strong>{{ b.name }}</strong>, {{ b.title }}, {{ b.primary_city }}. Appears before the
-    Delhi High Court, Delhi District Courts, the Supreme Court and tribunals including DRT,
-    consumer commissions, NCLT/NCLAT and CESTAT.</p>
+    <p class="meta">About the author</p>
+    <p><strong><a href="/about/">{{ b.name }}</a></strong> is an {{ b.title|lower }} practising in {{ b.primary_city }}.
+    He writes these guides to explain law and procedure in plain English.</p>
   </aside>
-  <p class="fine">This article explains the law in general terms as on {{ a.date }} and is not legal
+  <p class="fine">This guide explains the law in general terms as on {{ (a.updated or a.date) }} and is not legal
   advice. Laws and judgments change; for advice on your specific facts, consult an advocate.</p>
 
   {% if related %}
-  <section class="block">
+  <section class="block related">
     <h2>Related guides</h2>
     <div class="list">{% for a in related %}{% include "_article_row.html" %}{% endfor %}</div>
   </section>

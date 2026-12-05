@@ -22,8 +22,9 @@ Repository: nakulsharmalawofficial-netizen/nakulsharmalawofficial-netizen.github
 
 1. In engine/content/ideas.json take the first idea whose status is "new".
    If none is left, use web search to find 8 specific, long-tail legal questions
-   people in Delhi search for (banking/DRT/SARFAESI, consumer, cheque bounce,
-   bail under BNSS, IBC/NCLT, customs/GST, civil, writs), add them in the same
+   people in Delhi search for (criminal: bail, FIR, quashing under BNSS; family:
+   divorce, maintenance; banking/DRT/SARFAESI; consumer; cheque bounce;
+   IBC/NCLT; customs/GST; civil; writs), add them in the same
    JSON shape with status "new", and take one. Skip topics already in
    engine/content/approved/.
 
@@ -34,7 +35,12 @@ Repository: nakulsharmalawofficial-netizen/nakulsharmalawofficial-netizen.github
    sci.gov.in, delhihighcourt.nic.in, livelaw.in, barandbench.com, ibbi.gov.in,
    ncdrc.nic.in, pib.gov.in). Leave out anything you cannot verify. Use
    BNS/BNSS/BSA for criminal law. Never use superlatives about the advocate,
-   outcomes, fees, testimonials, or calls to hire.
+   outcomes, fees, testimonials, or calls to hire. Follow the BCI social media
+   circular of 17 July 2026 (see BCI_RULES): no court-premises filming, no client
+   or case references, no robes in videos, no AI deepfakes.
+   Also check whether any EXISTING guide in engine/content/approved/ has become
+   outdated by a new judgment or amendment you find; if so, correct it, set its
+   `updated:` date to today, and list the change in the PR body.
 
 3. Save it as engine/content/inbox/<slug>.md, then from engine/ run:
    `python pipeline.py import`, then `python pipeline.py approve <slug>`

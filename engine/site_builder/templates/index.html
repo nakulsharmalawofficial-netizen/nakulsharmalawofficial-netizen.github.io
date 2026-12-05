@@ -4,20 +4,35 @@
   <div class="wrap">
     <p class="eyebrow">{{ b.title }} · {{ b.primary_city }}</p>
     <h1>{{ b.name }}</h1>
-    <p class="lede">{{ b.tagline }}. Plain-English guides on banking and DRT matters, consumer
-    disputes, insolvency, indirect tax, civil and criminal law.</p>
+    <p class="lede">Advocate practising in Delhi before the High Court, the district and family courts,
+    and tribunals such as the DRT and consumer commissions. This site explains the law in plain English:
+    what a notice means, which deadlines apply and how the process works.</p>
     <div class="cta-row">
       <a class="btn" href="/insights/">Read the guides</a>
-      <a class="btn ghost" href="/contact/">Contact details</a>
+      <a class="btn ghost" href="/about/">About {{ b.name.split(' ')[0] }}</a>
     </div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>Forums</h2>
-  <ul class="forums">
-    {% for f in b.forums %}<li>{{ f }}</li>{% endfor %}
-  </ul>
+  <div class="section-head">
+    <h2>Latest guides</h2>
+    <a href="/insights/">All guides →</a>
+  </div>
+  {% if articles %}
+  <div class="grid guides">
+    {% for a in articles %}
+    <a class="card guide" href="{{ a.url }}">
+      <p class="meta">{{ a.area_name }}</p>
+      <h3>{{ a.title }}</h3>
+      {% if a.summary %}<p>{{ a.summary }}</p>{% endif %}
+      <span class="more">Read the guide →</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">The first guides are being prepared.</p>
+  {% endif %}
 </section>
 
 <section class="wrap block">
@@ -33,14 +48,9 @@
 </section>
 
 <section class="wrap block">
-  <h2>Latest insights</h2>
-  {% if articles %}
-  <div class="list">
-    {% for a in articles %}{% include "_article_row.html" %}{% endfor %}
-  </div>
-  <p><a href="/insights/">All insights →</a></p>
-  {% else %}
-  <p class="muted">The first guides are being prepared.</p>
-  {% endif %}
+  <h2>Courts and tribunals</h2>
+  <ul class="forums">
+    {% for f in b.forums %}<li>{{ f }}</li>{% endfor %}
+  </ul>
 </section>
 {% endblock %}

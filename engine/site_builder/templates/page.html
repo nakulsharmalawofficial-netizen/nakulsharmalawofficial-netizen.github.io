@@ -9,13 +9,22 @@
     <a class="card" href="/practice/{{ a.slug }}/"><h3>{{ a.name }}</h3><p>{{ a.summary }}</p></a>
     {% endfor %}
   </div>
+  <h2>Courts and tribunals</h2>
+  <ul class="forums">{% for f in b.forums %}<li>{{ f }}</li>{% endfor %}</ul>
   {% endif %}
   {% if path == "/contact/" %}
   <dl class="contact">
     {% if b.contact.email %}<dt>Email</dt><dd><a href="mailto:{{ b.contact.email }}">{{ b.contact.email }}</a></dd>{% endif %}
     {% if b.contact.phone %}<dt>Phone</dt><dd><a href="tel:{{ b.contact.phone }}">{{ b.contact.phone }}</a></dd>{% endif %}
     {% if b.contact.whatsapp %}<dt>WhatsApp</dt><dd><a href="https://wa.me/{{ b.contact.whatsapp }}">Message on WhatsApp</a></dd>{% endif %}
+    {% if b.social.x %}<dt>Legal updates</dt><dd><a href="{{ b.social.x }}" rel="me noopener">X (Twitter)</a></dd>{% endif %}
+    {% if b.social.linkedin %}<dt>LinkedIn</dt><dd><a href="{{ b.social.linkedin }}" rel="me noopener">LinkedIn profile</a></dd>{% endif %}
+    {% if b.social.youtube %}<dt>YouTube</dt><dd><a href="{{ b.social.youtube }}" rel="me noopener">YouTube channel</a></dd>{% endif %}
   </dl>
+  {% endif %}
+  {% if path == "/about/" and articles %}
+  <h2>Recent guides</h2>
+  <div class="list">{% for a in articles[:5] %}{% include "_article_row.html" %}{% endfor %}</div>
   {% endif %}
 </section>
 {% endblock %}

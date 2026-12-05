@@ -33,7 +33,7 @@ STARTER_IDEAS = [
     ("One Time Settlement (OTS) with a bank: how it works and what to check", "bank one time settlement process india", "banking-drt-sarfaesi",
      "OTS schemes, negotiating, written sanction, effect on CIBIL and pending DRT cases."),
     ("How to file a consumer complaint in Delhi: step-by-step guide", "how to file consumer complaint delhi", "consumer-disputes",
-     "Pecuniary jurisdiction, e-Daakhil filing, fees, documents and timelines under the 2019 Act."),
+     "Pecuniary jurisdiction, e-Jagriti filing, fees, documents and timelines under the 2019 Act."),
     ("Builder delayed possession of flat: remedies before Consumer Commission and RERA", "builder delay possession compensation delhi", "consumer-disputes",
      "Choosing between Consumer Commission and RERA, refund vs compensation, key judgments."),
     ("Flight cancelled or delayed: your rights and how to claim compensation in India", "flight cancelled compensation india consumer complaint", "consumer-disputes",

@@ -112,6 +112,20 @@ FORBIDDEN (must never appear):
 - Disparaging other advocates or courts. Comments on sub-judice matters.
 - Pictures/descriptions of the advocate in a way that promotes rather than informs.
 
+BCI SOCIAL MEDIA CIRCULAR (17 July 2026) — also binding on every post and video:
+- No reels, videos, photos or clips filmed in or showing court premises,
+  courtrooms, proceedings or chambers. Never clip, edit or re-use live-streamed
+  court proceedings.
+- No client information of any kind: no "a client of mine", no case stories,
+  strategy, pleadings, drafts or settlement talks, even anonymised.
+- No AI-generated images, deepfakes or voice clones of judges, courts,
+  advocates, litigants or proceedings.
+- No sensational, misleading or "manufactured authority" content; no claims of
+  appearances that did not happen. Neutral legal awareness and accurate
+  case-law updates only.
+- Videos: film at a desk or bookshelf, in ordinary formal clothes (no robes or
+  bands), never inside a court complex.
+
 ACCURACY: Indian criminal law changed on 1 July 2024: IPC -> Bharatiya Nyaya
 Sanhita (BNS), CrPC -> Bharatiya Nagarik Suraksha Sanhita (BNSS), Evidence Act ->
 Bharatiya Sakshya Adhiniyam (BSA). Use the new law and mention the old section
@@ -125,6 +139,8 @@ BANNED_PATTERNS = [
     r"\bfree consultation\b", r"\bdiscount\b", r"\bcall now\b", r"\bhire (me|us)\b",
     r"\brenowned\b", r"\bleading (lawyer|advocate)\b", r"\btestimonial", r"\bcheapest\b",
     r"\baffordable fees?\b", r"\bexpert (lawyer|advocate)\b",
+    r"\bspecialist (lawyer|advocate)\b", r"\bdm (me|us)\b", r"\bbook (a|your) (consultation|appointment|slot)\b",
+    r"\bwhatsapp (me|us)\b", r"\bmy client\b", r"\bour client\b", r"\bcase won\b", r"\bwon (the|my|our) case\b",
 ]
 
 

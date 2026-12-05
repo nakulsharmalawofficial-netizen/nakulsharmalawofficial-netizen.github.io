@@ -7,28 +7,34 @@ name: "Nakul Sharma"
 title: "Advocate"
 site_url: "https://nakulsharmalawofficial-netizen.github.io"   # free. Change to your own domain later if you buy one
 tagline: "Legal insights from the courts of Delhi"
+# Shown as the home page's search-result description (keep under ~160 characters).
+home_description: "Nakul Sharma, Advocate in Delhi. Plain-English guides on bail, cheque bounce, SARFAESI and DRT, consumer complaints, family law and IBC."
 
 # Contact shown on the website (BCI-permitted: name + contact details).
 # Enrollment number and office address are intentionally NOT published.
 contact:
-  email: "contact@example.com"              # TODO: a professional email on your domain
+  email: "nakulsharmalawofficial@gmail.com"
   phone: ""                                 # optional
   whatsapp: ""                              # optional, digits only e.g. 919999999999
 
+# Profile links. Shown in the footer and in search-engine data (schema "sameAs").
+# Add a link only once the profile exists and its text follows brand-kit/profiles.md.
 social:
-  linkedin: ""                              # TODO
-  youtube: ""                               # TODO
-  instagram: ""                             # TODO
-  x: ""
+  x: "https://x.com/nakul02702989"
+  linkedin: ""
+  youtube: ""
+  instagram: ""
 
 primary_city: "Delhi"
 language: "English"
+languages_spoken: ["English", "Hindi"]
 
 # Forums where you appear. Used for practice-area pages and local SEO.
 forums:
   - Supreme Court of India
   - High Court of Delhi
   - Delhi District Courts (Tis Hazari, Patiala House, Saket, Karkardooma, Rohini, Dwarka, Rouse Avenue)
+  - Family Courts, Delhi
   - Debts Recovery Tribunals (DRT) and DRAT, Delhi
   - Consumer Disputes Redressal Commissions (District, State and National)
   - NCLT and NCLAT, New Delhi
@@ -53,6 +59,9 @@ practice_areas:
   - slug: criminal-law
     name: "Criminal Law"
     summary: "Bail, cheque bounce (Section 138 NI Act), quashing and trials under BNS / BNSS."
+  - slug: family-matrimonial-law
+    name: "Family & Matrimonial Law"
+    summary: "Divorce, mutual-consent petitions, maintenance and related proceedings before Delhi Family Courts."
   - slug: high-court-writs
     name: "Writs & Constitutional Matters"
     summary: "Writ petitions before the Delhi High Court and SLPs before the Supreme Court."

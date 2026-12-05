@@ -2,35 +2,38 @@
 title: 'Cheque Bounce Case Under Section 138 NI Act: Complete Procedure in Delhi'
 slug: cheque-bounce-case-under-section-138-ni-act-complete-procedure-in-delhi
 date: '2026-12-05'
+updated: '2026-12-05'
 practice_area: criminal-law
-seo_title: 'Cheque Bounce Case Under Section 138 NI Act: Complete Procedure…'
-description: When a cheque given to repay a debt is returned unpaid for "insufficient
-  funds" or a similar reason, the payee can start a criminal case under Section…
+seo_title: 'Cheque Bounce Case Under Section 138 NI Act: Procedure in Delhi (2026)'
+description: Cheque bounced? The notice, payment and filing deadlines, where to file in Delhi,
+  interim compensation, and the Supreme Court's 2025 rules on summons and settlement costs.
 keywords:
 - cheque bounce case procedure delhi
-summary: When a cheque given to repay a debt is returned unpaid for "insufficient
-  funds" or a similar reason, the payee can start a criminal case under Section 138
-  of the Negotiable Instruments Act, 1881.
+summary: When a cheque given to repay a debt is returned unpaid for "insufficient funds" or
+  a similar reason, the payee can start a criminal case under Section 138 of the Negotiable
+  Instruments Act, 1881.
 faqs:
 - question: What if I missed the 30-day deadline for sending notice?
-  answer: If the cheque is still within its validity period, you can present it again
-    and send a fresh notice within 30 days of the new dishonour. Otherwise, a civil
-    recovery suit may be the remaining option.
+  answer: If the cheque is still within its validity period, you can present it again and
+    send a fresh notice within 30 days of the new dishonour. Otherwise, a civil recovery suit
+    may be the remaining option.
 - question: Is a notice by WhatsApp or email valid?
-  answer: Courts have accepted notices sent electronically in several cases, but it
-    is safer to send the notice by registered or speed post as well and keep proof
-    of delivery.
+  answer: Courts have accepted notices sent electronically in several cases, but it is safer
+    to send the notice by registered or speed post as well and keep proof of delivery.
 - question: Can I file a cheque bounce case for a cheque given as security?
-  answer: It depends on the facts. If a debt was due and payable on the date the cheque
-    was presented, a case can usually proceed. If no debt existed on that date, the
-    case may fail.
+  answer: It depends on the facts. If a debt was due and payable on the date the cheque was
+    presented, a case can usually proceed. If no debt existed on that date, the case may fail.
 - question: Can a company director be made an accused?
-  answer: Under Section 141, persons in charge of and responsible for the company's
-    business when the offence was committed can be prosecuted along with the company.
-    The complaint must specifically describe their role.
+  answer: Under Section 141, persons in charge of and responsible for the company's business
+    when the offence was committed can be prosecuted along with the company. The complaint
+    must specifically describe their role.
 - question: Can I also file a civil suit for the same money?
-  answer: Yes. A Section 138 complaint is criminal and a recovery suit is civil; both
-    can proceed in parallel.
+  answer: Yes. A Section 138 complaint is criminal and a recovery suit is civil; both can
+    proceed in parallel.
+- question: I gave a cash loan above ₹20,000. Can I still file a cheque bounce case?
+  answer: Yes. In Sanjabij Tari (2025), the Supreme Court held that a cash loan above ₹20,000
+    given in breach of Section 269SS of the Income Tax Act does not, by itself, stop the debt
+    from being legally enforceable for a Section 138 case.
 sources: []
 ---
 
@@ -79,8 +82,8 @@ The complaint is supported by an affidavit and attaches the cheque, return memo,
 
 ## What happens after filing?
 
-1. **Pre-summoning evidence**: the court examines the complainant's affidavit and documents.
-2. **Summons**: if a case is made out, the court summons the accused.
+1. **Pre-summoning evidence**: the court examines the complainant's affidavit and documents. In *Sanjabij Tari v. Kishore S. Borcar* (2025), the Supreme Court held that no notice to the accused is needed before cognizance under Section 223 BNSS in cheque bounce complaints.
+2. **Summons**: if a case is made out, the court summons the accused. Summons are served by post, by the complainant in person ("dasti") and electronically, including by email and WhatsApp. The summons must tell the accused that he or she can pay the cheque amount at the very first stage, and courts are setting up online payment by QR code or UPI for this.
 3. **Appearance and bail**: the offence is bailable; the accused appears and furnishes bail.
 4. **Notice of accusation**: the court explains the accusation, and the accused pleads guilty or claims trial.
 5. **Evidence and trial**: the case is tried summarily in most instances.
@@ -97,6 +100,17 @@ On conviction, the drawer can be sentenced to imprisonment of up to **two years*
 ## Can the case be settled?
 
 Yes. The offence is **compoundable under Section 147**, so the parties can settle at any stage, including during appeal. Delhi courts regularly refer cheque bounce cases to mediation and Lok Adalats.
+
+Settling early is cheaper. Under the revised compounding guidelines laid down by the Supreme Court in *Sanjabij Tari* (2025):
+
+| Stage of settlement | Costs payable by the accused |
+|---|---|
+| Before defence evidence is recorded | No costs |
+| After defence evidence, before the trial court's judgment | 5% of the cheque amount |
+| Before the Sessions Court or High Court in appeal or revision | 7.5% of the cheque amount |
+| Before the Supreme Court | 10% of the cheque amount |
+
+The High Court of Delhi has issued practice directions to implement these directions in Delhi.
 
 ## Frequently asked questions
 
@@ -115,10 +129,13 @@ Under Section 141, persons in charge of and responsible for the company's busine
 ### Can I also file a civil suit for the same money?
 Yes. A Section 138 complaint is criminal and a recovery suit is civil; both can proceed in parallel.
 
+### I gave a cash loan above ₹20,000. Can I still file a cheque bounce case?
+Yes. In *Sanjabij Tari* (2025), the Supreme Court held that a cash loan above ₹20,000 given in breach of Section 269SS of the Income Tax Act does not, by itself, stop the debt from being "legally enforceable" for a Section 138 case.
+
 ## Key takeaways
 
 - Send the demand notice within 30 days of the return memo.
 - The drawer gets 15 days to pay; file the complaint within one month after that.
 - In Delhi, file where your own bank branch (where you deposited the cheque) is located.
 - Courts can order up to 20% interim compensation under Section 143A.
-- The offence is compoundable, so settlement is possible at any stage.
+- The offence is compoundable, and settling before defence evidence now costs nothing extra.

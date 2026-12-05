@@ -1,3 +1,5 @@
+{%- set base = b.site_url.rstrip('/') -%}
+{%- set og_img = base ~ (og_image|default('/static/og/default.png')) -%}
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -5,15 +7,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
-  <link rel="canonical" href="{{ b.site_url.rstrip('/') }}{{ path }}">
-  <meta property="og:title" content="{{ title }}">
+  <meta name="author" content="{{ b.name }}">
+  <meta name="robots" content="{{ robots|default('index, follow, max-image-preview:large') }}">
+  <link rel="canonical" href="{{ base }}{{ path }}">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta property="og:site_name" content="{{ b.name }}, {{ b.title }}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="{{ og_title|default(title) }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:type" content="{% block ogtype %}website{% endblock %}">
-  <meta property="og:url" content="{{ b.site_url.rstrip('/') }}{{ path }}">
+  <meta property="og:url" content="{{ base }}{{ path }}">
+  <meta property="og:image" content="{{ og_img }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ og_title|default(title) }}">
+  {% block ogextra %}{% endblock %}
+  <meta name="twitter:card" content="summary_large_image">
+  {% if x_handle %}<meta name="twitter:site" content="@{{ x_handle }}">
+  <meta name="twitter:creator" content="@{{ x_handle }}">{% endif %}
+  <meta name="twitter:title" content="{{ og_title|default(title) }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ og_img }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ b.name }}: legal guides" href="/feed.xml">
   {% for s in schema|default([]) %}<script type="application/ld+json">{{ s|tojson_ld|safe }}</script>
   {% endfor %}
 </head>
@@ -21,12 +43,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="brand" href="/">{{ b.name }}<span>{{ b.title }}</span></a>
+      <a class="brand" href="/">{{ b.name }}<span>{{ b.title }} · {{ b.primary_city }}</span></a>
       <nav aria-label="Main">
-        <a href="/insights/">Insights</a>
-        <a href="/practice-areas/">Practice areas</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a href="/insights/"{% if path.startswith('/insights/') %} aria-current="page"{% endif %}>Guides</a>
+        <a href="/practice-areas/"{% if path.startswith('/practice') %} aria-current="page"{% endif %}>Practice areas</a>
+        <a href="/about/"{% if path == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <a href="/contact/"{% if path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
       </nav>
     </div>
   </header>
@@ -34,11 +56,23 @@
   <main id="main">{% block main %}{% endblock %}</main>
 
   <footer class="site-foot">
-    <div class="wrap">
-      <p><strong>{{ b.name }}</strong>, {{ b.title }} · {{ b.primary_city }}</p>
-      <p class="fine">The content on this website is for general information only and does not
-      constitute legal advice or solicitation. Read the full <a href="/disclaimer/">disclaimer</a>.</p>
-      <p class="fine">© {{ year }} {{ b.name }}</p>
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name"><strong>{{ b.name }}</strong>, {{ b.title }} · {{ b.primary_city }}</p>
+        <p class="fine">Plain-English guides on law and procedure in Delhi’s courts and tribunals.</p>
+        {% set links = b.social|default({}) %}
+        {% if links.values()|select|list %}
+        <p class="social">{% if links.x %}<a href="{{ links.x }}" rel="me noopener">X (Twitter)</a>{% endif %}{% if links.linkedin %}<a href="{{ links.linkedin }}" rel="me noopener">LinkedIn</a>{% endif %}{% if links.youtube %}<a href="{{ links.youtube }}" rel="me noopener">YouTube</a>{% endif %}{% if links.instagram %}<a href="{{ links.instagram }}" rel="me noopener">Instagram</a>{% endif %}</p>
+        {% endif %}
+      </div>
+      <nav class="foot-links" aria-label="Practice areas">
+        {% for a in areas %}<a href="/practice/{{ a.slug }}/">{{ a.name }}</a>{% endfor %}
+      </nav>
+      <div class="foot-legal">
+        <p class="fine">The content on this website is for general information only and does not
+        constitute legal advice or solicitation. Read the full <a href="/disclaimer/">disclaimer</a>.</p>
+        <p class="fine">© {{ year }} {{ b.name }} · <a href="/feed.xml">RSS</a></p>
+      </div>
     </div>
   </footer>
 
@@ -56,21 +90,35 @@
         is created by using it.</li>
       </ul>
       <div class="bci-actions">
-        <button id="bci-ok" class="btn">I agree</button>
+        <button id="bci-ok" class="btn" type="button">I agree</button>
         <a class="btn ghost" href="https://www.google.com">Leave site</a>
       </div>
     </div>
   </div>
   <script>
     (function () {
-      var k = "bci-accepted", d = document.getElementById("bci");
-      var ok = false;
+      var k = "bci-accepted", d = document.getElementById("bci"), ok = false;
       try { ok = sessionStorage.getItem(k) === "1"; } catch (e) {}
-      if (!ok) d.hidden = false;
+      if (!ok) { d.hidden = false; document.getElementById("bci-ok").focus(); }
       document.getElementById("bci-ok").addEventListener("click", function () {
         try { sessionStorage.setItem(k, "1"); } catch (e) {}
         d.hidden = true;
       });
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var u = b.getAttribute("data-copy");
+          function done() { var t = b.textContent; b.textContent = "Link copied"; setTimeout(function () { b.textContent = t; }, 1800); }
+          if (navigator.clipboard) { navigator.clipboard.writeText(u).then(done, function () {}); }
+        });
+      });
+      if (navigator.share) {
+        document.querySelectorAll("[data-share]").forEach(function (b) {
+          b.hidden = false;
+          b.addEventListener("click", function () {
+            navigator.share({ title: document.title, url: b.getAttribute("data-share") }).catch(function () {});
+          });
+        });
+      }
     })();
   </script>
 </body>

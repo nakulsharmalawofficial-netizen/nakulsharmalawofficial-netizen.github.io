@@ -2,6 +2,7 @@
 title: 'Anticipatory Bail Under BNSS Section 482: How It Works'
 slug: anticipatory-bail-under-bnss-section-482-how-it-works
 date: '2026-12-05'
+updated: '2026-12-05'
 practice_area: criminal-law
 seo_title: 'Anticipatory Bail Under BNSS Section 482: How It Works'
 description: Anticipatory bail is a direction that, if you are arrested in a particular
@@ -44,16 +45,18 @@ It protects people from arrest in cases where the accusation may be false, exagg
 
 The basic remedy remains the same, but the text changed:
 
-- **New section number**: Section 438 CrPC is now **Section 482 BNSS** for cases registered on or after 1 July 2024.
-- **Guiding factors removed**: Section 438(1) CrPC listed factors such as the nature and gravity of the accusation and the applicant's antecedents. Section 482 BNSS does not list them. Some High Courts, including the Chhattisgarh High Court, have said this widens judicial discretion, though courts continue to weigh similar considerations in practice.
+- **New section number**: Section 438 CrPC is now **Section 482 BNSS** for applications filed on or after 1 July 2024.
+- **Guiding factors removed**: Section 438(1) CrPC listed factors such as the nature and gravity of the accusation and the applicant's antecedents. Section 482 BNSS does not list them, but courts continue to weigh similar considerations in practice.
 - **Certain sub-sections omitted**: provisions such as Section 438(1A) and (1B), on notice to the Public Prosecutor and the applicant's presence at final hearing, do not appear in the same form.
 - **Exclusion for certain sexual offences continues**: anticipatory bail is not available for specified offences of rape against minors, carried forward from the CrPC position.
 
 Courts are still working out some effects of these changes, such as how state amendments to Section 438 interact with the new provision, so the latest judgments should be checked.
 
-## Note for Delhi: old cases vs new cases
+## Note for Delhi: old FIRs and new applications
 
-For FIRs registered before 1 July 2024, the CrPC generally continues to apply to pending proceedings, so applications in those matters may still refer to Section 438 CrPC. For FIRs registered on or after that date, the application is under Section 482 BNSS, and offences are described under the **Bharatiya Nyaya Sanhita (BNS)** instead of the IPC.
+What matters is the date on which the anticipatory bail application is filed. In *Prince v. State of NCT of Delhi* (2024), the Delhi High Court held that an application filed on or after 1 July 2024 is decided under Section 482 BNSS, **even if the FIR was registered earlier under the IPC**. The offences in an old FIR remain IPC offences, but the procedure for the application follows the BNSS.
+
+For FIRs registered on or after 1 July 2024, offences are described under the **Bharatiya Nyaya Sanhita (BNS)** instead of the IPC.
 
 ## Which court should I approach?
 
@@ -106,7 +109,7 @@ Not automatically. Following Sushila Aggarwal, protection can continue until the
 
 ## Key takeaways
 
-- Anticipatory bail is now under Section 482 BNSS for FIRs on or after 1 July 2024.
+- Anticipatory bail is now under Section 482 BNSS; in Delhi, this applies to every application filed on or after 1 July 2024, even for an older FIR.
 - The Sessions Court and the High Court both have jurisdiction.
 - Section 482 BNSS removed the factors listed in Section 438(1) CrPC; courts still weigh the facts carefully.
 - Anticipatory bail need not be time-bound (Sushila Aggarwal, 2020).
