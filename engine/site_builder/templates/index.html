@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ b.title }} · {{ b.primary_city }}</p>
+    <h1>{{ b.name }}</h1>
+    <p class="lede">{{ b.tagline }}. Plain-English guides on banking and DRT matters, consumer
+    disputes, insolvency, indirect tax, civil and criminal law.</p>
+    <div class="cta-row">
+      <a class="btn" href="/insights/">Read the guides</a>
+      <a class="btn ghost" href="/contact/">Contact details</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Forums</h2>
+  <ul class="forums">
+    {% for f in b.forums %}<li>{{ f }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="wrap block">
+  <h2>Areas of practice</h2>
+  <div class="grid">
+    {% for a in areas %}
+    <a class="card" href="/practice/{{ a.slug }}/">
+      <h3>{{ a.name }}</h3>
+      <p>{{ a.summary }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Latest insights</h2>
+  {% if articles %}
+  <div class="list">
+    {% for a in articles %}{% include "_article_row.html" %}{% endfor %}
+  </div>
+  <p><a href="/insights/">All insights →</a></p>
+  {% else %}
+  <p class="muted">The first guides are being prepared.</p>
+  {% endif %}
+</section>
+{% endblock %}

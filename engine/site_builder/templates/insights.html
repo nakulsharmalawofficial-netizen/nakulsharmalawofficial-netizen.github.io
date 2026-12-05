@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap block narrow">
+  <h1>Legal insights</h1>
+  <p class="lede">Plain-English guides to law and procedure in Delhi’s courts and tribunals.</p>
+  {% if articles %}
+  <div class="list">{% for a in articles %}{% include "_article_row.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">The first guides are being prepared.</p>{% endif %}
+</section>
+{% endblock %}

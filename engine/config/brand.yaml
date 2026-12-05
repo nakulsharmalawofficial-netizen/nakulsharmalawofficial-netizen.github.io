@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────
+#  Brand configuration — every agent and the website read this.
+#  Edit the TODO values before going live.
+# ─────────────────────────────────────────────────────────────
+
+name: "Nakul Sharma"
+title: "Advocate"
+site_url: "https://nakulsharmalawofficial-netizen.github.io"   # free. Change to your own domain later if you buy one
+tagline: "Legal insights from the courts of Delhi"
+
+# Contact shown on the website (BCI-permitted: name + contact details).
+# Enrollment number and office address are intentionally NOT published.
+contact:
+  email: "contact@example.com"              # TODO: a professional email on your domain
+  phone: ""                                 # optional
+  whatsapp: ""                              # optional, digits only e.g. 919999999999
+
+social:
+  linkedin: ""                              # TODO
+  youtube: ""                               # TODO
+  instagram: ""                             # TODO
+  x: ""
+
+primary_city: "Delhi"
+language: "English"
+
+# Forums where you appear. Used for practice-area pages and local SEO.
+forums:
+  - Supreme Court of India
+  - High Court of Delhi
+  - Delhi District Courts (Tis Hazari, Patiala House, Saket, Karkardooma, Rohini, Dwarka, Rouse Avenue)
+  - Debts Recovery Tribunals (DRT) and DRAT, Delhi
+  - Consumer Disputes Redressal Commissions (District, State and National)
+  - NCLT and NCLAT, New Delhi
+  - CESTAT (Customs, Excise and Service Tax)
+
+practice_areas:
+  - slug: banking-drt-sarfaesi
+    name: "Banking, DRT & SARFAESI"
+    summary: "Securitisation applications, recovery proceedings, OTS disputes and appeals before DRT and DRAT."
+  - slug: consumer-disputes
+    name: "Consumer Disputes"
+    summary: "Complaints and appeals before District, State and National Consumer Commissions."
+  - slug: insolvency-nclt-nclat
+    name: "Insolvency & Company Law (NCLT / NCLAT)"
+    summary: "IBC applications, claims, company petitions and appeals."
+  - slug: indirect-tax-customs-excise
+    name: "Customs, Excise & Indirect Tax"
+    summary: "Show-cause notices, adjudication and appeals before CESTAT."
+  - slug: civil-litigation
+    name: "Civil Litigation"
+    summary: "Recovery suits, property disputes, injunctions and execution in Delhi courts."
+  - slug: criminal-law
+    name: "Criminal Law"
+    summary: "Bail, cheque bounce (Section 138 NI Act), quashing and trials under BNS / BNSS."
+  - slug: high-court-writs
+    name: "Writs & Constitutional Matters"
+    summary: "Writ petitions before the Delhi High Court and SLPs before the Supreme Court."
+
+# ── Cost controls ──────────────────────────────────────────────
+# free     : ₹0. No API. System makes prompts; you paste them into a free AI chat.
+# economy  : Sonnet + Haiku, fewer web searches   (cheapest paid, fully automatic)
+# standard : Opus writes + checks, Sonnet/Haiku for the rest
+# premium  : Opus everywhere                       (most expensive)
+budget: free
+
+# How often the content engine runs.
+cadence:
+  articles_per_run: 1
+  run_on_days: [mon, wed, fri]     # daily job skips other days; use [] for every day
+  social_pack_on_approve: true     # set false to make Shorts scripts only when you ask

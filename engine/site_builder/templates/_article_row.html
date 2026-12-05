@@ -1,0 +1,5 @@
+<article class="row">
+  <p class="meta">{{ a.area_name }}{% if a.date %} · <time datetime="{{ a.date }}">{{ a.date }}</time>{% endif %}</p>
+  <h3><a href="{{ a.url }}">{{ a.title }}</a></h3>
+  {% if a.summary %}<p>{{ a.summary }}</p>{% endif %}
+</article>

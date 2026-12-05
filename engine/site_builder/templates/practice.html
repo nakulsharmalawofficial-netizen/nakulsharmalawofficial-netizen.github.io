@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap narrow block">
+  <p class="eyebrow">Practice area</p>
+  <h1>{{ area.name }}</h1>
+  <p class="lede">{{ area.summary }}</p>
+  {% if body %}<div class="prose">{{ body|safe }}</div>{% endif %}
+  <h2>Guides on this topic</h2>
+  {% if articles %}
+  <div class="list">{% for a in articles %}{% include "_article_row.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">Guides on this topic are being prepared.</p>{% endif %}
+</section>
+{% endblock %}

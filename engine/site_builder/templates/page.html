@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap narrow block">
+  <h1>{{ page.title }}</h1>
+  <div class="prose">{{ html|safe }}</div>
+  {% if path == "/practice-areas/" %}
+  <div class="grid">
+    {% for a in areas %}
+    <a class="card" href="/practice/{{ a.slug }}/"><h3>{{ a.name }}</h3><p>{{ a.summary }}</p></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if path == "/contact/" %}
+  <dl class="contact">
+    {% if b.contact.email %}<dt>Email</dt><dd><a href="mailto:{{ b.contact.email }}">{{ b.contact.email }}</a></dd>{% endif %}
+    {% if b.contact.phone %}<dt>Phone</dt><dd><a href="tel:{{ b.contact.phone }}">{{ b.contact.phone }}</a></dd>{% endif %}
+    {% if b.contact.whatsapp %}<dt>WhatsApp</dt><dd><a href="https://wa.me/{{ b.contact.whatsapp }}">Message on WhatsApp</a></dd>{% endif %}
+  </dl>
+  {% endif %}
+</section>
+{% endblock %}

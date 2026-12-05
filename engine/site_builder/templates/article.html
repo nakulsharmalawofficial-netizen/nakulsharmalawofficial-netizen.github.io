@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block ogtype %}article{% endblock %}
+{% block main %}
+<article class="wrap narrow article">
+  <p class="meta"><a href="/practice/{{ a.practice_area }}/">{{ a.area_name }}</a> ·
+    <time datetime="{{ a.date }}">{{ a.date }}</time> · {{ (a.words / 220)|round(0, 'ceil')|int }} min read</p>
+  <h1>{{ a.title }}</h1>
+  <div class="prose">{{ a.html|safe }}</div>
+
+  <aside class="author">
+    <p class="meta">Written by</p>
+    <p><strong>{{ b.name }}</strong>, {{ b.title }}, {{ b.primary_city }}. Appears before the
+    Delhi High Court, Delhi District Courts, the Supreme Court and tribunals including DRT,
+    consumer commissions, NCLT/NCLAT and CESTAT.</p>
+  </aside>
+  <p class="fine">This article explains the law in general terms as on {{ a.date }} and is not legal
+  advice. Laws and judgments change; for advice on your specific facts, consult an advocate.</p>
+
+  {% if related %}
+  <section class="block">
+    <h2>Related guides</h2>
+    <div class="list">{% for a in related %}{% include "_article_row.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
