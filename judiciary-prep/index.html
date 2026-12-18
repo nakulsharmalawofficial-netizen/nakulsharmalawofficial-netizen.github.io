@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyaya: DJS prelims tutor</title>
-<meta name="claude:search" content="A whiteboard-style practice tutor for the Delhi Judicial Service preliminary exam. It asks three multiple-choice law questions per round, marks each answer with DJS negative marking, and explains why the right option is right and why a wrong pick is wrong, in English or Hindi, with an owl tutor that can read the explanation aloud. It also has a state-wise civil judge eligibility checker, exam-pattern notes and a progress tracker.">
+<meta name="claude:search" content="A whiteboard-style practice tutor for the Delhi Judicial Service preliminary exam. It asks three multiple-choice law questions per round, marks each answer with DJS negative marking, and explains why the right option is right and why a wrong pick is wrong, in English or Hindi, with an owl tutor that can read the explanation aloud. It includes the official 2017, 2018, 2019, 2022 and 2023 DJS prelims papers, with answers worked out and explained by Claude since no official key exists. It also has a state-wise civil judge eligibility checker, exam-pattern notes and a progress tracker.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,8 +212,9 @@ textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
     <li><b>New criminal laws from 1 July 2024.</b> BNS, BNSS and BSA replaced the IPC, CrPC and Evidence Act. Older papers ask about old section numbers; newer ones expect the new numbers and the changes (snatching, community service, e-FIR, Section 479 BNSS, Section 63 BSA certificate). This bank asks the new numbers and gives the old ones alongside.</li>
     <li><b>Practice requirement.</b> On 20 May 2025 the Supreme Court (All India Judges Association v. Union of India) restored a minimum of three years' practice for Civil Judge (Junior Division). News reports of a review decision dated 21 August 2026 (Bhumika Trust v. Union of India) say it was reduced to one year for notifications issued on or after 1 April 2027, and waived for notifications issued from 20 May 2025 to 31 March 2027. Check the Delhi notification you apply under.</li>
   </ul>
-  <h3>Past papers</h3>
-  <p>The Delhi High Court publishes past prelims papers on its <a href="https://delhihighcourt.nic.in/web/delhi-judicial-service">Delhi Judicial Service page</a>. The questions in this tutor are written on that pattern from the bare acts; a few are tagged where the same topic appeared in a past paper (2017 and 2023). They are not verbatim copies. To practise the real papers here, convert them to the format below and paste them in.</p>
+  <h3>Past papers: the real questions</h3>
+  <p>The official prelims papers for <b>2017, 2018, 2019, 2022 and 2023</b> (the five most recent the Delhi High Court has published on its <a href="https://delhihighcourt.nic.in/web/delhi-judicial-service">Delhi Judicial Service page</a>) are loaded into Practice: pick "Official DJS past papers" in the Subject menu. 927 of their 1,000 questions came out of the PDFs cleanly; the rest were too garbled to use.</p>
+  <p>The High Court publishes no answer key. When you answer a past-paper question, Nyaya (Claude) works out the answer, explains it, flags how it changes under BNS, BNSS and BSA, and saves it so it comes back in your mistake revision. This needs the page open in the Claude app. Questions in the practice bank are written on the same pattern from the bare acts, with answers checked by hand.</p>
   <h3>Add your own questions</h3>
   <p class="muted">Paste a JSON array. Each item: <code>{"s":"CPC","t":"topic","q":"question","o":["A","B","C","D"],"a":0,"e":"why correct","w":["","why B wrong","why C wrong","why D wrong"],"hi":"Hindi explanation","r":"S.10 CPC","tag":"DJS 2023 Q12"}</code>. Subject codes: <span id="codes"></span>.</p>
   <textarea class="code" id="imp" aria-label="Questions to import, as JSON"></textarea>
@@ -236,7 +237,11 @@ textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const L = "ABCD";
+const LB = q => q && q.y ? "1234" : "ABCD";
+let PYQ = [], KEYS = {};
+try { KEYS = JSON.parse(localStorage.getItem("nyaya.djs.keys") || "{}"); } catch (e) {}
+const saveKey = (id, k) => { KEYS[id] = k; try { localStorage.setItem("nyaya.djs.keys", JSON.stringify(KEYS)); } catch (e) {} if (db && uid) db.doc("data/users/" + uid + "/lists/keys/" + id).set(k).catch(() => {}); };
+const withKey = q => KEYS[q.id] ? {...q, ...KEYS[q.id]} : q;
 const KEY = "nyaya.djs.v1";
 
 // ---------- saved state ----------
@@ -247,7 +252,7 @@ const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   if (db && uid) { clearTimeout(saveT); saveT = setTimeout(() => db.doc("data/users/" + uid + "/progress").set({json: JSON.stringify(S), at: Date.now()}).catch(() => {}), 1500); }
 };
-const pool = () => BANK.concat(S.custom || [], S.ai || []);
+const pool = () => BANK.concat(S.custom || [], S.ai || [], PYQ.filter(q => KEYS[q.id] && KEYS[q.id].s).map(withKey));
 
 // ---------- language ----------
 const T = {
@@ -279,8 +284,9 @@ $("lang-en").onclick = () => setLang("en");
 $("lang-hi").onclick = () => setLang("hi");
 
 // ---------- subjects select ----------
-$("subj").innerHTML = '<option value="MIX">Mixed (DJS weighting)</option><option value="REV">Revise my mistakes</option>' +
-  Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+$("subj").innerHTML = '<optgroup label="Practice bank"><option value="MIX">Mixed (DJS weighting)</option><option value="REV">Revise my mistakes</option>' +
+  Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("") +
+  '</optgroup><optgroup label="Official DJS past papers"><option value="Y">All past papers (2017–2023)</option>' + [2023, 2022, 2019, 2018, 2017].map(y => `<option value="Y${y}">DJS ${y} prelims</option>`).join("") + '</optgroup>';
 $("codes").textContent = Object.keys(SUBJECTS).join(", ");
 
 // ---------- round logic ----------
@@ -290,16 +296,17 @@ const weightedSubject = () => {
   let r = Math.random() * tot; for (const [k, w] of ent) { if ((r -= w) < 0) return k; } return "CON";
 };
 const choose = mode => {
-  const all = pool(), out = [], used = new Set();
+  const all = mode[0] === "Y" ? PYQ.filter(q => mode === "Y" || q.y === +mode.slice(1)).map(withKey) : pool(), out = [], used = new Set();
   const take = list => { const f = list.filter(q => !used.has(q.id)); if (!f.length) return null; const fresh = f.filter(q => !S.seen[q.id]); const src = fresh.length ? fresh : f; return src[Math.floor(Math.random() * src.length)]; };
   const wrongs = all.filter(q => S.wrong[q.id]);
   for (let n = 0; n < 3; n++) {
     let q = null;
     if (mode === "REV") q = take(wrongs);
     else if (mode === "MIX") { if (wrongs.length && Math.random() < .3) q = take(wrongs); for (let k = 0; !q && k < 8; k++) { const s = weightedSubject(); q = take(all.filter(x => x.s === s)); } }
+    else if (mode[0] === "Y") q = take(all);
     else { q = take(all.filter(x => x.s === mode)); }
     if (!q) q = mode === "REV" ? null : take(all);
-    if (q) { used.add(q.id); out.push(shuffle(q)); }
+    if (q) { used.add(q.id); out.push(q.y ? {...q} : shuffle(q)); }
   }
   return out;
 };
@@ -311,30 +318,38 @@ const shuffle = q => {
 };
 const newRound = () => {
   const mode = $("subj").value, qs = choose(mode);
-  if (!qs.length) { $("board").innerHTML = `<p class="qt">No mistakes to revise yet.</p><p>Pick another subject or play a Mixed round first.</p>`; say(tx().start); return; }
+  if (!qs.length) { $("board").innerHTML = mode[0] === "Y" ? `<p class="qt">Loading the past papers...</p>` : `<p class="qt">No mistakes to revise yet.</p><p>Pick another subject or play a Mixed round first.</p>`; say(tx().start); return; }
   R = {qs, i: 0, picks: [], phase: "q", sel: null};
   renderQ(); say(tx().start);
 };
-const dots = () => `<div class="dots">${R.qs.map((q, k) => `<i class="${k < R.picks.length ? (R.picks[k] === q.a ? "c" : "w") : k === R.i ? "n" : ""}"></i>`).join("")}</div>`;
+const dots = () => `<div class="dots">${R.qs.map((q, k) => `<i class="${k < R.picks.length ? (q.a == null ? "" : R.picks[k] === q.a ? "c" : "w") : k === R.i ? "n" : ""}"></i>`).join("")}</div>`;
 const renderQ = () => {
-  const q = R.qs[R.i], done = R.phase === "fb", p = R.picks[R.i];
+  const q = R.qs[R.i], done = R.phase === "fb", p = R.picks[R.i], L = LB(q);
   let h = `<div class="bhead"><span><b>Whiteboard tutor</b> · Round ${S.rounds + 1} · Question ${R.i + 1} of ${R.qs.length}</span>${dots()}</div>
-  <span class="qtopic">${esc(SUBJECTS[q.s] || q.s)} · ${esc(q.t || "")}${q.ai ? " · AI-generated" : ""}${q.mine ? " · imported" : ""}</span>
+  <span class="qtopic">${q.y ? `Official DJS ${q.y} prelims paper · Q${q.n}${q.s && SUBJECTS[q.s] ? " · " + esc(SUBJECTS[q.s]) : ""}` : `${esc(SUBJECTS[q.s] || q.s)} · ${esc(q.t || "")}${q.ai ? " · AI-generated" : ""}${q.mine ? " · imported" : ""}`}</span>
   <p class="qt">${esc(q.q)}</p><div class="opts">`;
   q.o.forEach((o, k) => {
-    const cls = done ? (k === q.a ? "right" : k === p ? "wrong" : "") : "";
-    h += `<button type="button" class="opt ${cls}" data-k="${k}" aria-pressed="${!done && R.sel === k}" ${done ? "disabled" : ""}><b>${L[k]}</b><span>${esc(o)}</span></button>`;
+    const cls = done ? (q.a == null ? "" : k === q.a ? "right" : k === p ? "wrong" : "") : "";
+    h += `<button type="button" class="opt ${cls}" data-k="${k}" aria-pressed="${(!done && R.sel === k) || (done && q.a == null && k === p)}" ${done ? "disabled" : ""}><b>${L[k]}</b><span>${esc(o)}</span></button>`;
   });
   h += `</div>`;
+  if (q.y && !done) h += `<p class="muted">Text is taken from the scanned paper, so a few words may be garbled. Options keep the paper's numbering (1)–(4).</p>`;
+  if (done && q.a == null) {
+    h += q.pending ? `<div class="fb"><div class="stamp">Checking...</div><p>${S.lang === "hi" ? "Nyaya इस सवाल को law के हिसाब से check कर रही है। Official answer key publish नहीं हुई है।" : "Nyaya is working out the answer. The High Court has not published an official key for this paper."}</p></div>`
+      : `<div class="fb"><div class="stamp">You picked (${L[p]})</div><p>${sample ? "Nyaya could not check this one right now. Try again in a minute." : "This past paper has no official answer key, so Nyaya checks answers with Claude. That works when this page is opened in the Claude app."}</p></div><div class="row" style="margin-top:12px">${sample ? `<button type="button" class="btn ghost" id="retry">Check again</button>` : ""}<button type="button" class="btn" id="next">${R.i < R.qs.length - 1 ? "Next question" : "See round result"}</button></div>`;
+    $("board").innerHTML = h; $("speak").disabled = true; $("askbox").hidden = true; return;
+  }
   if (!done) h += `<div class="row"><button type="button" class="btn" id="lock" ${R.sel == null ? "disabled" : ""}>Lock answer</button><span class="muted">Not sure? Skipping in the real paper costs 0; a wrong answer costs 0.25.</span></div>`;
   else {
     const ok = p === q.a, why = (q.w && q.w[p]) || "";
     h += `<div class="fb ${ok ? "ok" : "bad"}"><div class="stamp">${ok ? "Correct · +1" : `Wrong · −0.25`}</div>`;
     if (S.lang === "hi" && q.hi) h += `<p class="hi">${esc(q.hi)}</p>`;
     if (!ok) h += `<h4>Why your answer (${L[p]}) is wrong</h4><p>${esc(why || "It does not match the provision tested here; compare it with the explanation below.")}</p>`;
-    h += `<h4>Why ${L[q.a]} is right</h4><p>${esc(q.e)}</p>`;
+    h += `<h4>Why (${L[q.a]}) is right</h4><p>${esc(q.e)}</p>`;
     const others = q.o.map((o, k) => k !== q.a && k !== p && q.w && q.w[k] ? `<li><b>${L[k]}:</b> ${esc(q.w[k])}</li>` : "").join("");
     if (others) h += `<h4>The other options</h4><ul>${others}</ul>`;
+    if (q.now) h += `<h4>Under current law</h4><p>${esc(q.now)}</p>`;
+    if (q.y) h += `<p class="muted">No official key exists for this paper: this answer was worked out by Nyaya (Claude)${q.conf && q.conf !== "high" ? ", with " + esc(q.conf) + " confidence" : ""}. If it looks wrong, ask below or check the bare act.</p>`;
     h += `<div class="ref">${esc(q.r || "")}${q.tag ? " · " + esc(q.tag) : ""}${q.ai ? " · AI-generated: check against the bare act" : ""}</div></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="next">${R.i < R.qs.length - 1 ? "Next question" : "See round result"}</button></div>`;
   }
@@ -349,11 +364,22 @@ $("board").addEventListener("click", e => {
   if (e.target.id === "lock" && R.sel != null) lockIn();
   if (e.target.id === "next") { if (R.i < R.qs.length - 1) { R.i++; R.phase = "q"; R.sel = null; renderQ(); say(tx().pick); } else finish(); }
   if (e.target.id === "again") newRound();
+  if (e.target.id === "retry") { R.phase = "q"; R.sel = R.picks[R.i]; R.picks.length = R.i; lockIn(); }
 });
-const lockIn = () => {
-  const q = R.qs[R.i], p = R.sel, ok = p === q.a;
+const lockIn = async () => {
+  let q = R.qs[R.i];
+  if (q.y && q.a == null) {
+    R.picks[R.i] = R.sel; R.phase = "fb"; q.pending = sample ? 1 : 0; renderQ();
+    if (!sample) { say(S.lang === "hi" ? "इस paper की official key नहीं है। Claude app में खोलो, मैं check कर दूँगी।" : "No official key for this paper. Open me in the Claude app and I'll check it."); return; }
+    say(S.lang === "hi" ? "रुको, check कर रही हूँ..." : "Hold on, checking this against the law...");
+    try { const k = await checkPYQ(q); saveKey(q.id, k); Object.assign(q, k); } catch (e) {}
+    q.pending = 0;
+    if (q.a == null) { renderQ(); say(S.lang === "hi" ? "अभी check नहीं हो पाया।" : "Couldn't check that one just now."); return; }
+    R.phase = "q"; q = R.qs[R.i];
+  }
+  const p = R.sel, ok = p === q.a;
   R.picks[R.i] = p; R.phase = "fb";
-  const st = S.stats[q.s] || (S.stats[q.s] = {c: 0, n: 0}); st.n++; if (ok) st.c++;
+  if (SUBJECTS[q.s]) { const st = S.stats[q.s] || (S.stats[q.s] = {c: 0, n: 0}); st.n++; if (ok) st.c++; }
   S.seen[q.id] = 1; S.answered++; S.marks += ok ? 1 : -0.25;
   if (ok) { if (S.wrong[q.id]) { S.right2[q.id] = (S.right2[q.id] || 0) + 1; if (S.right2[q.id] >= 2) { delete S.wrong[q.id]; delete S.right2[q.id]; } } }
   else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; S.right2[q.id] = 0; }
@@ -362,9 +388,9 @@ const lockIn = () => {
 };
 const finish = () => { S.rounds++; save(); R.phase = "sum"; renderSum(); };
 const renderSum = () => {
-  const c = R.qs.filter((q, k) => R.picks[k] === q.a).length, w = R.qs.length - c, m = c - w * .25;
+  const done = R.qs.filter(q => q.a != null), c = done.filter(q => R.picks[R.qs.indexOf(q)] === q.a).length, w = done.length - c, m = c - w * .25;
   $("board").innerHTML = `<div class="bhead"><span><b>Round ${S.rounds} done</b></span>${dots()}</div>
-  <div class="sum"><div class="big">${m.toFixed(2)} / ${R.qs.length}</div><p style="margin:10px auto">${c} right, ${w} wrong. In a 200-question paper this pace would be about ${Math.round(m / R.qs.length * 200)} marks.</p>
+  <div class="sum"><div class="big">${done.length ? m.toFixed(2) + " / " + done.length : "Unchecked"}</div><p style="margin:10px auto">${c} right, ${w} wrong${done.length < R.qs.length ? `, ${R.qs.length - done.length} not checked` : ""}.${done.length ? ` In a 200-question paper this pace would be about ${Math.round(m / done.length * 200)} marks.` : ""}</p>
   <button type="button" class="btn" id="again">Next 3 questions</button></div>`;
   $("speak").disabled = true; $("askbox").hidden = true;
   say(tx().end(m), m >= 2.5 ? "happy" : m < 1 ? "angry" : "n");
@@ -375,7 +401,8 @@ $("subj").onchange = newRound;
 let tts = null;
 const speakText = () => {
   if (!R || R.phase !== "fb") return;
-  const q = R.qs[R.i], p = R.picks[R.i], ok = p === q.a;
+  const q = R.qs[R.i], p = R.picks[R.i], ok = p === q.a, L = LB(q);
+  if (q.a == null) return;
   let text;
   if (S.lang === "hi" && q.hi) text = (ok ? "सही जवाब। " : `गलत जवाब। सही option ${L[q.a]} है। `) + q.hi;
   else text = (ok ? "Correct. " : `Wrong. You chose ${L[p]}. ${(q.w && q.w[p]) || ""} The right answer is ${L[q.a]}. `) + q.e;
@@ -395,9 +422,37 @@ $("speak").onclick = speakText;
 
 // ---------- AI (Claude) ----------
 let sample = null;
+const checkPYQ = async q => {
+  const prompt = `You are checking a question from the official Delhi Judicial Service preliminary examination ${q.y} (India). The High Court has not published an answer key. The paper says to choose "the most appropriate answer as per law applicable to Delhi". The text was extracted from a scanned PDF and may contain OCR errors; read through them.
+
+Question ${q.n}: ${q.q}
+(1) ${q.o[0]}
+(2) ${q.o[1]}
+(3) ${q.o[2]}
+(4) ${q.o[3]}
+
+Work out the correct option as per the law in force when the paper was set (${q.y}). Then note whether the answer or the section numbers differ under current law (BNS, BNSS and BSA replaced the IPC, CrPC and Evidence Act from 1 July 2024; also later amendments or Supreme Court rulings). Be accurate: if the question is ambiguous, pick the most defensible option and set confidence to "low".
+
+Return JSON only:
+{"answer": 1-4,
+ "confidence": "high" | "medium" | "low",
+ "subject": one of ${JSON.stringify(Object.keys(SUBJECTS))},
+ "clean_question": "the question text with OCR errors fixed, wording otherwise unchanged",
+ "clean_options": ["option 1 fixed", "option 2 fixed", "option 3 fixed", "option 4 fixed"],
+ "why_right": "2-4 sentences in English on why the correct option is right, citing the provision or case",
+ "why_wrong": ["why option 1 is wrong, or empty string if it is correct", "...2", "...3", "...4"],
+ "hindi": "2-3 sentences in simple Hindi (Devanagari) explaining the answer, legal terms in English",
+ "ref": "main section or case",
+ "now": "one or two sentences on the position under current law, or an empty string if nothing changed"}`;
+  const r = await sample.json(prompt, {modelTier: "complex"});
+  const a = Number(r && r.answer);
+  if (!(a >= 1 && a <= 4) || typeof r.why_right !== "string") throw {};
+  const co = Array.isArray(r.clean_options) && r.clean_options.length === 4 && r.clean_options.every(x => typeof x === "string" && x.trim()) ? r.clean_options.map(String) : q.o;
+  return {a: a - 1, e: r.why_right, w: Array.isArray(r.why_wrong) ? [0, 1, 2, 3].map(k => k === a - 1 ? "" : String(r.why_wrong[k] || "")) : [], hi: String(r.hindi || ""), r: String(r.ref || ""), now: String(r.now || ""), conf: String(r.confidence || ""), s: SUBJECTS[r.subject] ? r.subject : "", q: typeof r.clean_question === "string" && r.clean_question.trim() ? r.clean_question : q.q, o: co};
+};
 $("askgo").onclick = async () => {
   const qtext = $("askq").value.trim(); if (!qtext || !sample || !R) return;
-  const q = R.qs[R.i], p = R.picks[R.i];
+  const q = R.qs[R.i], p = R.picks[R.i], L = LB(q);
   const prompt = `You are Nyaya, a strict but caring tutor for the Delhi Judicial Service preliminary exam (India). Use current law: BNS, BNSS and BSA have replaced IPC, CrPC and the Evidence Act from 1 July 2024; give old section numbers alongside new ones. Be accurate; if unsure of a section number, say so. Answer in ${S.lang === "hi" ? "simple Hindi (Devanagari), keeping legal terms in English" : "clear English"}, in under 180 words, plain text without markdown.
 
 The MCQ: ${q.q}
@@ -531,6 +586,7 @@ const route = () => {
 addEventListener("hashchange", route);
 
 // ---------- boot ----------
+fetch("pyq.json").then(r => r.json()).then(d => { PYQ = d.map(q => ({...q, s: ""})); if ($("subj").value[0] === "Y" && (!R || !R.qs.length)) newRound(); }).catch(() => {});
 const start = (d) => {
   loadProf(S.prof);
   setLang(S.lang || "en");
@@ -550,6 +606,7 @@ if (window.claude && window.claude.use) {
     const id = await u.id(); if (!id) return;
     const snap = await d.doc("data/users/" + id + "/progress").get();
     db = d; uid = id;
+    d.collection("data/users/" + id + "/lists/keys").get().then(c => { c.docs.forEach(x => { if (!KEYS[x.id]) KEYS[x.id] = x.data(); }); try { localStorage.setItem("nyaya.djs.keys", JSON.stringify(KEYS)); } catch (e) {} }).catch(() => {});
     if (snap.exists) { try { const r = JSON.parse(snap.data().json); if ((r.answered || 0) > (S.answered || 0)) { S = {...S, ...r}; save(); route(); } } catch (e) {} }
   }).catch(() => {});
 }
