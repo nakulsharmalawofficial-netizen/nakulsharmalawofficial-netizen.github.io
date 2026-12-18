@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyaya: DJS prelims tutor</title>
+<meta name="claude:search" content="A whiteboard-style practice tutor for the Delhi Judicial Service preliminary exam. It asks three multiple-choice law questions per round, marks each answer with DJS negative marking, and explains why the right option is right and why a wrong pick is wrong, in English or Hindi, with an owl tutor that can read the explanation aloud. It also has a state-wise civil judge eligibility checker, exam-pattern notes and a progress tracker.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#1d47c9,#0f1d4d);--band:light-dark(#1d47c9,#0f1d4d);--board:light-dark(#ffffff,#16213f);
+--ink:light-dark(#141a2e,#e9edf8);--soft:light-dark(#5a6380,#a9b3cf);--line:light-dark(#dfe4f0,#2b3760);
+--blue:light-dark(#1d47c9,#8fb0ff);--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#13804a,#4fd18b);
+--okbg:light-dark(#e8f6ee,#123527);--badbg:light-dark(#fdecee,#3a1820);--chip:light-dark(#eef2fd,#22305c);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+header{color:var(--on);padding:14px 16px 0;max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font:700 30px/1.05 Kalam,cursive;margin:0;flex:1 1 auto}
+.top h1 small{display:block;font:500 15px/1.3 Mukta,sans-serif;opacity:.85}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav a{color:var(--on);text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;white-space:nowrap;opacity:.85}
+nav a[aria-current]{background:var(--board);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:auto;padding:0 16px 40px}
+.sheet{background:var(--board);border-radius:0 18px 18px 18px;padding:20px;min-height:70vh;box-shadow:0 18px 40px #0003}
+section[hidden]{display:none}
+h2{font:700 32px/1.1 Kalam,cursive;margin:0 0 6px;color:var(--blue)}
+h2 u{text-decoration-thickness:3px;text-underline-offset:6px}
+h3{font-size:19px;margin:20px 0 8px}
+p{margin:0 0 10px;max-width:70ch}
+.muted{color:var(--soft);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;background:var(--blue);color:#fff;font-weight:700}
+.btn.ghost{background:var(--chip);color:var(--ink);font-weight:500}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=date],input[type=number],textarea{background:var(--chip);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+.seg{display:inline-flex;background:var(--chip);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 14px;border-radius:10px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:700}
+/* practice */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:14px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.board{border:2px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.bhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.bhead b{color:var(--blue)}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.c{background:var(--ok)}.dots i.w{background:var(--red)}.dots i.n{background:var(--blue)}
+.qt{font:700 23px/1.3 Kalam,cursive;margin:14px 0 4px;color:var(--ink)}
+.qtopic{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 10px;font-size:14px;margin-top:10px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;border:2px solid var(--line);background:none;border-radius:12px;padding:12px 14px;min-height:52px;font-size:17px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--blue)}
+.opt[aria-pressed=true] b{background:var(--blue);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}.opt.wrong b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;color:inherit}
+.fb{border-radius:14px;padding:16px;margin-top:6px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.stamp{font:700 26px/1 Kalam,cursive;margin-bottom:8px}
+.fb.ok .stamp{color:var(--ok)}.fb.bad .stamp{color:var(--red)}
+.fb h4{margin:12px 0 4px;font-size:16px}
+.ref{font-size:14px;color:var(--soft);margin-top:10px}
+.hi{font-size:18px}
+.tutor{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bubble{position:relative;background:var(--chip);border-radius:16px;padding:14px 16px;font:400 19px/1.35 Kalam,cursive;width:100%}
+.bubble:after{content:"";position:absolute;bottom:-12px;left:50%;border:12px solid transparent;border-top-color:var(--chip);border-bottom:0;margin-left:-12px}
+#owl{width:190px;height:190px}
+#owl .brow{transition:transform .2s;transform-origin:center}
+.mood-angry #owl .brow.l{transform:rotate(18deg) translateY(4px)}
+.mood-angry #owl .brow.r{transform:rotate(-18deg) translateY(4px)}
+.mood-happy #owl .brow{transform:translateY(-6px)}
+#owl .mouth{display:none}.mood-happy #owl .m-h,.mood-angry #owl .m-a,.mood- #owl .m-n,.mood-n #owl .m-n{display:block}
+.ask{width:100%;display:grid;gap:8px}
+.ask textarea{min-height:70px;width:100%}
+.answer{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;font-size:16px}
+.sum{text-align:center;padding:20px 0}
+.big{font:700 52px/1 Kalam,cursive;color:var(--blue)}
+.cfg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+/* states */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.form label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs label{display:flex;gap:6px;align-items:center;background:var(--chip);border-radius:10px;padding:6px 10px;font-weight:400;min-height:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start}
+.card.go{border-color:var(--ok)}.card.no{opacity:.75}
+.card h4{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.pill{font-size:13px;border-radius:20px;padding:2px 10px;white-space:nowrap;align-self:start}
+.pill.go{background:var(--okbg);color:var(--ok)}.pill.mid{background:#fff3c4;color:#6b4e00}.pill.no{background:var(--badbg);color:var(--red)}
+.card p{font-size:15px;margin:0}
+.note{border-left:5px solid var(--red);background:var(--badbg);padding:12px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.note.blue{border-color:var(--blue);background:var(--chip)}
+/* bars */
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+@media(max-width:600px){.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
+.bar span{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar span i{display:block;height:100%;background:var(--blue);border-radius:7px}
+.bar span i.lo{background:var(--red)}.bar span i.hi{background:var(--ok)}
+ul{padding-inline-start:20px;max-width:75ch}li{margin:3px 0}
+a{color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.steps div{background:var(--chip);border-radius:12px;padding:12px}
+.steps b{display:block;font:700 20px/1.2 Kalam,cursive;color:var(--blue)}
+textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
+@media(max-width:860px){.tutor{order:-1;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}#owl{width:96px;height:96px;grid-row:1}.bubble{grid-column:2;grid-row:1;font-size:17px}.bubble:after{bottom:auto;top:50%;left:-12px;margin:-12px 0 0;border:12px solid transparent;border-right-color:var(--chip);border-left:0}.tutor>.row{grid-column:1/-1}.ask{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Nyaya <small>Delhi Judicial Service prelims tutor · 3 questions a round</small></h1>
+    <div class="seg" role="group" aria-label="Tutor language">
+      <button type="button" id="lang-en" aria-pressed="true">English</button>
+      <button type="button" id="lang-hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#practice" data-v="practice">Practice</a>
+    <a href="#states" data-v="states">States</a>
+    <a href="#exam" data-v="exam">DJS exam</a>
+    <a href="#progress" data-v="progress">Progress</a>
+  </nav>
+</header>
+<main>
+<div class="sheet">
+
+<section id="v-practice">
+  <div class="cfg">
+    <h2><u>Prelims practice</u></h2>
+    <div class="row">
+      <label class="muted" for="subj">Subject</label>
+      <select id="subj"></select>
+      <button type="button" class="btn ghost" id="ai-gen" hidden>New AI questions</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="board" id="board" aria-live="polite"></div>
+    <aside class="tutor mood-n" id="tutor">
+      <div class="bubble" id="say">Ready? Three questions. Each right answer is +1, each wrong one is −0.25, just like the DJS paper.</div>
+      <svg id="owl" viewBox="0 0 200 200" role="img" aria-label="Nyaya the owl tutor">
+        <ellipse cx="100" cy="122" rx="66" ry="70" fill="#1d47c9"/>
+        <path d="M44 60 L60 92 L76 64Z M156 60 L140 92 L124 64Z" fill="#1d47c9"/>
+        <ellipse cx="100" cy="140" rx="40" ry="44" fill="#dbe5ff"/>
+        <path d="M78 150 L100 196 L122 150Z" fill="#111"/>
+        <path d="M92 150 h7 v26 h-7z M101 150 h7 v26 h-7z" fill="#fff"/>
+        <circle cx="74" cy="98" r="24" fill="#fff"/><circle cx="126" cy="98" r="24" fill="#fff"/>
+        <circle cx="76" cy="100" r="11" fill="#141a2e"/><circle cx="124" cy="100" r="11" fill="#141a2e"/>
+        <circle cx="80" cy="96" r="4" fill="#fff"/><circle cx="128" cy="96" r="4" fill="#fff"/>
+        <path class="brow l" d="M54 70 Q74 62 92 72" stroke="#0b1a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path class="brow r" d="M108 72 Q126 62 146 70" stroke="#0b1a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M92 116 L100 130 L108 116Z" fill="#ffb02e"/>
+        <path class="mouth m-n" d="M90 136 h20" stroke="#0b1a4a" stroke-width="3" stroke-linecap="round"/>
+        <path class="mouth m-h" d="M86 134 Q100 148 114 134" stroke="#0b1a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="mouth m-a" d="M86 142 Q100 130 114 142" stroke="#0b1a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="56" cy="118" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="144" cy="118" r="7" fill="#ff8fa3" opacity=".6"/>
+      </svg>
+      <div class="row"><button type="button" class="btn ghost" id="speak" disabled>Listen</button></div>
+      <div class="ask" id="askbox" hidden>
+        <label for="askq" class="muted">Ask Nyaya about this question</label>
+        <textarea id="askq" placeholder="e.g. What is the difference between Section 10 and Section 11?"></textarea>
+        <button type="button" class="btn" id="askgo">Ask</button>
+        <div class="answer" id="ans" hidden></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="v-states" hidden>
+  <h2><u>Which state exams can you take?</u></h2>
+  <p>Delhi stays the main target. Fill this in and every state is sorted into <b>can apply</b>, <b>check</b> or <b>blocked</b>, with the ones whose prelims paper is closest to Delhi's on top.</p>
+  <div class="note" id="practice-note"></div>
+  <div class="form">
+    <label>Date of birth<input type="date" id="dob"></label>
+    <label>Age counted on<input type="date" id="asof" value="2027-01-01"></label>
+    <label>Years of practice as advocate<input type="number" id="prac" min="0" max="40" step="0.5" value="0"></label>
+    <label>Category<select id="cat"><option>General</option><option>OBC</option><option>SC/ST</option><option>PwD</option></select></label>
+  </div>
+  <div class="form" style="grid-template-columns:1fr">
+    <label>Languages you can read and write<span class="langs" id="langs"></span></label>
+  </div>
+  <div class="cards" id="statecards"></div>
+  <p class="muted" style="margin-top:14px">Age limits, language rules and paper patterns are compiled from recent notifications and coaching summaries, which sometimes disagree. Each one can change with the next advertisement: confirm it in the official notification before you apply. Reserved categories usually get an age relaxation that varies by state and is not added above.</p>
+</section>
+
+<section id="v-exam" hidden>
+  <h2><u>Delhi Judicial Service: prelims</u></h2>
+  <div class="steps">
+    <div><b>200 MCQs</b>1 mark each</div>
+    <div><b>−0.25</b>for every wrong answer</div>
+    <div><b>2–2.5 hours</b>(2023 paper: 2 h 30 min)</div>
+    <div><b>Qualifying</b>prelims marks only shortlist for mains</div>
+  </div>
+  <h3>What the paper covers</h3>
+  <p>General knowledge (including current affairs), English language and law: Constitution, CPC, criminal procedure (CrPC, now BNSS), penal law (IPC, now BNS), evidence (now BSA), Contract, Specific Relief, Limitation, Transfer of Property, Sale of Goods, Partnership and LLP, NI Act, Arbitration and Commercial Courts, Registration, Hindu and Muslim law, Delhi Rent Control Act and other Delhi-specific law.</p>
+  <h3>Rough share of questions (used to weight Mixed rounds)</h3>
+  <div class="bars" id="wbars"></div>
+  <p class="muted">An estimate from past-paper analyses, not an official split.</p>
+  <h3>What changed recently</h3>
+  <ul>
+    <li><b>New criminal laws from 1 July 2024.</b> BNS, BNSS and BSA replaced the IPC, CrPC and Evidence Act. Older papers ask about old section numbers; newer ones expect the new numbers and the changes (snatching, community service, e-FIR, Section 479 BNSS, Section 63 BSA certificate). This bank asks the new numbers and gives the old ones alongside.</li>
+    <li><b>Practice requirement.</b> On 20 May 2025 the Supreme Court (All India Judges Association v. Union of India) restored a minimum of three years' practice for Civil Judge (Junior Division). News reports of a review decision dated 21 August 2026 (Bhumika Trust v. Union of India) say it was reduced to one year for notifications issued on or after 1 April 2027, and waived for notifications issued from 20 May 2025 to 31 March 2027. Check the Delhi notification you apply under.</li>
+  </ul>
+  <h3>Past papers</h3>
+  <p>The Delhi High Court publishes past prelims papers on its <a href="https://delhihighcourt.nic.in/web/delhi-judicial-service">Delhi Judicial Service page</a>. The questions in this tutor are written on that pattern from the bare acts; a few are tagged where the same topic appeared in a past paper (2017 and 2023). They are not verbatim copies. To practise the real papers here, convert them to the format below and paste them in.</p>
+  <h3>Add your own questions</h3>
+  <p class="muted">Paste a JSON array. Each item: <code>{"s":"CPC","t":"topic","q":"question","o":["A","B","C","D"],"a":0,"e":"why correct","w":["","why B wrong","why C wrong","why D wrong"],"hi":"Hindi explanation","r":"S.10 CPC","tag":"DJS 2023 Q12"}</code>. Subject codes: <span id="codes"></span>.</p>
+  <textarea class="code" id="imp" aria-label="Questions to import, as JSON"></textarea>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn" id="impgo">Add questions</button><span id="impmsg" class="muted"></span></div>
+</section>
+
+<section id="v-progress" hidden>
+  <h2><u>My progress</u></h2>
+  <div class="steps" id="pstats"></div>
+  <h3>Accuracy by subject</h3>
+  <div class="bars" id="pbars"></div>
+  <p class="muted">Questions you get wrong come back in later rounds until you answer them right twice. Pick "Revise my mistakes" in Practice to do only those.</p>
+  <div class="row"><button type="button" class="btn ghost" id="reset">Reset progress</button><span id="resetmsg" class="muted"></span></div>
+</section>
+
+</div>
+</main>
+<script src="bank.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L = "ABCD";
+const KEY = "nyaya.djs.v1";
+
+// ---------- saved state ----------
+let S = {lang:"en", stats:{}, wrong:{}, right2:{}, seen:{}, rounds:0, answered:0, marks:0, custom:[], ai:[], prof:{}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+let db = null, uid = null, saveT = 0;
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (db && uid) { clearTimeout(saveT); saveT = setTimeout(() => db.doc("data/users/" + uid + "/progress").set({json: JSON.stringify(S), at: Date.now()}).catch(() => {}), 1500); }
+};
+const pool = () => BANK.concat(S.custom || [], S.ai || []);
+
+// ---------- language ----------
+const T = {
+  en: {
+    right: ["Correct. Don't let it go to your head.", "Right. That's the bare act talking, good.", "Correct! Keep this up and the cut-off is yours.", "Yes. See? Reading sections works."],
+    wrong: ["Wrong! It's not like I care... but read the section again.", "No. The examiner set that trap for exactly you.", "Wrong. Section numbers without concepts won't get you through.", "Nope. Let me show you where you slipped."],
+    start: "Ready? Three questions. Each right answer is +1, each wrong one is −0.25, just like the DJS paper.",
+    pick: "Pick an option, then lock it in.",
+    end: s => s >= 2.5 ? "Full marks. Fine, I'm impressed. A little." : s >= 1 ? "Not bad. Fix the miss before the next round." : "That round hurt. Read the explanations, then go again."
+  },
+  hi: {
+    right: ["सही जवाब! ज़्यादा उड़ो मत, अगला भी सही करना।", "बिल्कुल सही। Bare act पढ़ा है, दिख रहा है।", "सही! ऐसे ही चलता रहा तो cut-off पार।", "हाँ, यही। Section पढ़ने का फायदा देखा?"],
+    wrong: ["गलत! मुझे क्या... पर section दोबारा पढ़ो।", "गलत। Examiner ने यह trap तुम्हारे लिए ही बनाया था।", "गलत। सिर्फ section number रटने से काम नहीं चलेगा, concept समझो।", "नहीं भाई। चलो, बताती हूँ गलती कहाँ हुई।"],
+    start: "तैयार? तीन सवाल। सही पर +1, गलत पर −0.25, बिल्कुल DJS paper की तरह।",
+    pick: "एक option चुनो, फिर lock करो।",
+    end: s => s >= 2.5 ? "पूरे नंबर! ठीक है, थोड़ा impress हुई।" : s >= 1 ? "बुरा नहीं। अगले round से पहले गलती ठीक करो।" : "यह round भारी पड़ा। Explanation पढ़ो, फिर दोबारा।"
+  }
+};
+const tx = () => T[S.lang];
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const say = (txt, mood) => { $("say").textContent = txt; $("tutor").className = "tutor mood-" + (mood || "n"); };
+const setLang = l => {
+  S.lang = l; save();
+  $("lang-en").setAttribute("aria-pressed", l === "en"); $("lang-hi").setAttribute("aria-pressed", l === "hi");
+  document.documentElement.lang = l === "hi" ? "hi" : "en-IN";
+  if (R && R.phase === "fb") { renderQ(); const ok = R.picks[R.i] === R.qs[R.i].a; say(pickOne(ok ? tx().right : tx().wrong), ok ? "happy" : "angry"); } else if (R && R.phase === "q") say(tx().pick); else if (R && R.phase === "sum") renderSum();
+};
+$("lang-en").onclick = () => setLang("en");
+$("lang-hi").onclick = () => setLang("hi");
+
+// ---------- subjects select ----------
+$("subj").innerHTML = '<option value="MIX">Mixed (DJS weighting)</option><option value="REV">Revise my mistakes</option>' +
+  Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+$("codes").textContent = Object.keys(SUBJECTS).join(", ");
+
+// ---------- round logic ----------
+let R = null; // {qs, i, picks[], phase}
+const weightedSubject = () => {
+  let tot = 0; const ent = Object.entries(WEIGHTS); ent.forEach(([, w]) => tot += w);
+  let r = Math.random() * tot; for (const [k, w] of ent) { if ((r -= w) < 0) return k; } return "CON";
+};
+const choose = mode => {
+  const all = pool(), out = [], used = new Set();
+  const take = list => { const f = list.filter(q => !used.has(q.id)); if (!f.length) return null; const fresh = f.filter(q => !S.seen[q.id]); const src = fresh.length ? fresh : f; return src[Math.floor(Math.random() * src.length)]; };
+  const wrongs = all.filter(q => S.wrong[q.id]);
+  for (let n = 0; n < 3; n++) {
+    let q = null;
+    if (mode === "REV") q = take(wrongs);
+    else if (mode === "MIX") { if (wrongs.length && Math.random() < .3) q = take(wrongs); for (let k = 0; !q && k < 8; k++) { const s = weightedSubject(); q = take(all.filter(x => x.s === s)); } }
+    else { q = take(all.filter(x => x.s === mode)); }
+    if (!q) q = mode === "REV" ? null : take(all);
+    if (q) { used.add(q.id); out.push(shuffle(q)); }
+  }
+  return out;
+};
+// Options are shuffled each time so the answer position teaches nothing.
+const shuffle = q => {
+  if (q.o.some(o => /above|both|neither/i.test(o))) return q;
+  const p = [0, 1, 2, 3].sort(() => Math.random() - .5);
+  return {...q, o: p.map(k => q.o[k]), w: p.map(k => (q.w || [])[k] || ""), a: p.indexOf(q.a)};
+};
+const newRound = () => {
+  const mode = $("subj").value, qs = choose(mode);
+  if (!qs.length) { $("board").innerHTML = `<p class="qt">No mistakes to revise yet.</p><p>Pick another subject or play a Mixed round first.</p>`; say(tx().start); return; }
+  R = {qs, i: 0, picks: [], phase: "q", sel: null};
+  renderQ(); say(tx().start);
+};
+const dots = () => `<div class="dots">${R.qs.map((q, k) => `<i class="${k < R.picks.length ? (R.picks[k] === q.a ? "c" : "w") : k === R.i ? "n" : ""}"></i>`).join("")}</div>`;
+const renderQ = () => {
+  const q = R.qs[R.i], done = R.phase === "fb", p = R.picks[R.i];
+  let h = `<div class="bhead"><span><b>Whiteboard tutor</b> · Round ${S.rounds + 1} · Question ${R.i + 1} of ${R.qs.length}</span>${dots()}</div>
+  <span class="qtopic">${esc(SUBJECTS[q.s] || q.s)} · ${esc(q.t || "")}${q.ai ? " · AI-generated" : ""}${q.mine ? " · imported" : ""}</span>
+  <p class="qt">${esc(q.q)}</p><div class="opts">`;
+  q.o.forEach((o, k) => {
+    const cls = done ? (k === q.a ? "right" : k === p ? "wrong" : "") : "";
+    h += `<button type="button" class="opt ${cls}" data-k="${k}" aria-pressed="${!done && R.sel === k}" ${done ? "disabled" : ""}><b>${L[k]}</b><span>${esc(o)}</span></button>`;
+  });
+  h += `</div>`;
+  if (!done) h += `<div class="row"><button type="button" class="btn" id="lock" ${R.sel == null ? "disabled" : ""}>Lock answer</button><span class="muted">Not sure? Skipping in the real paper costs 0; a wrong answer costs 0.25.</span></div>`;
+  else {
+    const ok = p === q.a, why = (q.w && q.w[p]) || "";
+    h += `<div class="fb ${ok ? "ok" : "bad"}"><div class="stamp">${ok ? "Correct · +1" : `Wrong · −0.25`}</div>`;
+    if (S.lang === "hi" && q.hi) h += `<p class="hi">${esc(q.hi)}</p>`;
+    if (!ok) h += `<h4>Why your answer (${L[p]}) is wrong</h4><p>${esc(why || "It does not match the provision tested here; compare it with the explanation below.")}</p>`;
+    h += `<h4>Why ${L[q.a]} is right</h4><p>${esc(q.e)}</p>`;
+    const others = q.o.map((o, k) => k !== q.a && k !== p && q.w && q.w[k] ? `<li><b>${L[k]}:</b> ${esc(q.w[k])}</li>` : "").join("");
+    if (others) h += `<h4>The other options</h4><ul>${others}</ul>`;
+    h += `<div class="ref">${esc(q.r || "")}${q.tag ? " · " + esc(q.tag) : ""}${q.ai ? " · AI-generated: check against the bare act" : ""}</div></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="next">${R.i < R.qs.length - 1 ? "Next question" : "See round result"}</button></div>`;
+  }
+  $("board").innerHTML = h;
+  $("speak").disabled = !done;
+  $("askbox").hidden = !(done && sample);
+  if (!done) { $("ans").hidden = true; $("askq").value = ""; }
+};
+$("board").addEventListener("click", e => {
+  const o = e.target.closest(".opt");
+  if (o && R && R.phase === "q") { R.sel = +o.dataset.k; renderQ(); say(tx().pick); return; }
+  if (e.target.id === "lock" && R.sel != null) lockIn();
+  if (e.target.id === "next") { if (R.i < R.qs.length - 1) { R.i++; R.phase = "q"; R.sel = null; renderQ(); say(tx().pick); } else finish(); }
+  if (e.target.id === "again") newRound();
+});
+const lockIn = () => {
+  const q = R.qs[R.i], p = R.sel, ok = p === q.a;
+  R.picks[R.i] = p; R.phase = "fb";
+  const st = S.stats[q.s] || (S.stats[q.s] = {c: 0, n: 0}); st.n++; if (ok) st.c++;
+  S.seen[q.id] = 1; S.answered++; S.marks += ok ? 1 : -0.25;
+  if (ok) { if (S.wrong[q.id]) { S.right2[q.id] = (S.right2[q.id] || 0) + 1; if (S.right2[q.id] >= 2) { delete S.wrong[q.id]; delete S.right2[q.id]; } } }
+  else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; S.right2[q.id] = 0; }
+  save(); renderQ();
+  say(pickOne(ok ? tx().right : tx().wrong), ok ? "happy" : "angry");
+};
+const finish = () => { S.rounds++; save(); R.phase = "sum"; renderSum(); };
+const renderSum = () => {
+  const c = R.qs.filter((q, k) => R.picks[k] === q.a).length, w = R.qs.length - c, m = c - w * .25;
+  $("board").innerHTML = `<div class="bhead"><span><b>Round ${S.rounds} done</b></span>${dots()}</div>
+  <div class="sum"><div class="big">${m.toFixed(2)} / ${R.qs.length}</div><p style="margin:10px auto">${c} right, ${w} wrong. In a 200-question paper this pace would be about ${Math.round(m / R.qs.length * 200)} marks.</p>
+  <button type="button" class="btn" id="again">Next 3 questions</button></div>`;
+  $("speak").disabled = true; $("askbox").hidden = true;
+  say(tx().end(m), m >= 2.5 ? "happy" : m < 1 ? "angry" : "n");
+};
+$("subj").onchange = newRound;
+
+// ---------- voice ----------
+let tts = null;
+const speakText = () => {
+  if (!R || R.phase !== "fb") return;
+  const q = R.qs[R.i], p = R.picks[R.i], ok = p === q.a;
+  let text;
+  if (S.lang === "hi" && q.hi) text = (ok ? "सही जवाब। " : `गलत जवाब। सही option ${L[q.a]} है। `) + q.hi;
+  else text = (ok ? "Correct. " : `Wrong. You chose ${L[p]}. ${(q.w && q.w[p]) || ""} The right answer is ${L[q.a]}. `) + q.e;
+  text = text.slice(0, 1990);
+  const lang = S.lang === "hi" ? "hi" : "en";
+  if (tts) { tts.speak(text, {language: lang}).catch(() => browserSpeak(text, lang)); return; }
+  browserSpeak(text, lang);
+};
+const browserSpeak = (text, lang) => {
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(lang === "hi" ? "hi" : "en-IN")); if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { say("Voice is not available in this browser; read the explanation on the board."); }
+};
+$("speak").onclick = speakText;
+
+// ---------- AI (Claude) ----------
+let sample = null;
+$("askgo").onclick = async () => {
+  const qtext = $("askq").value.trim(); if (!qtext || !sample || !R) return;
+  const q = R.qs[R.i], p = R.picks[R.i];
+  const prompt = `You are Nyaya, a strict but caring tutor for the Delhi Judicial Service preliminary exam (India). Use current law: BNS, BNSS and BSA have replaced IPC, CrPC and the Evidence Act from 1 July 2024; give old section numbers alongside new ones. Be accurate; if unsure of a section number, say so. Answer in ${S.lang === "hi" ? "simple Hindi (Devanagari), keeping legal terms in English" : "clear English"}, in under 180 words, plain text without markdown.
+
+The MCQ: ${q.q}
+Options: ${q.o.map((o, k) => L[k] + ") " + o).join(" | ")}
+Correct: ${L[q.a]}. Student chose: ${L[p]}.
+Explanation shown: ${q.e}
+
+Student's question: ${qtext}`;
+  $("ans").hidden = false; $("ans").textContent = "Thinking...";
+  $("askgo").disabled = true;
+  try { const r = await sample(prompt, {cache: false, onText: ({text}) => { $("ans").textContent = text; }}); $("ans").textContent = r.text; }
+  catch (e) { $("ans").textContent = e && e.code === "rate_limited" ? "Too many questions right now. Try again in a minute." : "Nyaya could not answer just now."; if (e && e.code === "not_granted") { sample = null; $("askbox").hidden = true; $("ai-gen").hidden = true; } }
+  $("askgo").disabled = false;
+};
+$("ai-gen").onclick = async () => {
+  if (!sample) return;
+  let s = $("subj").value; if (s === "MIX" || s === "REV") s = weightedSubject();
+  const btn = $("ai-gen"); btn.disabled = true; btn.textContent = "Writing questions...";
+  say(S.lang === "hi" ? `${SUBJECTS[s]} पर तीन नए सवाल बना रही हूँ...` : `Writing three fresh questions on ${SUBJECTS[s]}...`);
+  const have = pool().filter(q => q.s === s).map(q => q.t).join(", ");
+  const prompt = `Write 3 new multiple-choice questions for the Delhi Judicial Service preliminary exam (India) on the subject: ${SUBJECTS[s]}. Match the style and difficulty of real DJS prelims papers. Use current law (BNS, BNSS, BSA from 1 July 2024, with old IPC/CrPC/Evidence Act numbers in brackets). Only use facts you are sure of; each question must have exactly one correct option. Avoid these topics already covered: ${have}.
+Return JSON: {"questions":[{"t":"short topic","q":"question in English","o":["option A","option B","option C","option D"],"a":index_of_correct_0_to_3,"e":"why the correct option is right, 2-4 sentences in English","w":["why A is wrong or empty string if A is correct","...B","...C","...D"],"hi":"2-3 sentence explanation in simple Hindi (Devanagari) keeping legal terms in English","r":"section or case relied on"}]}`;
+  try {
+    const out = await sample.json(prompt, {modelTier: "complex"});
+    const list = (out && out.questions || []).filter(q => q && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4 && typeof q.e === "string");
+    if (!list.length) throw {};
+    const stamp = Date.now().toString(36);
+    const qs = list.slice(0, 3).map((q, k) => ({id: "ai-" + stamp + k, s, t: String(q.t || ""), q: q.q, o: q.o.map(String), a: q.a, e: q.e, w: Array.isArray(q.w) ? q.w.map(x => String(x || "")) : [], hi: String(q.hi || ""), r: String(q.r || ""), ai: 1}));
+    S.ai = (S.ai || []).concat(qs).slice(-150); save();
+    R = {qs, i: 0, picks: [], phase: "q", sel: null}; renderQ(); say(tx().pick);
+  } catch (e) { say(e && e.code === "rate_limited" ? "Too many requests. Try again in a minute." : "I couldn't write new questions just now. Practise from the bank meanwhile."); }
+  btn.disabled = false; btn.textContent = "New AI questions";
+};
+
+// ---------- states ----------
+const LANGS = ["English", "Hindi", "Punjabi", "Urdu", "Marathi", "Gujarati", "Bengali", "Odia", "Assamese", "Telugu", "Tamil", "Kannada", "Malayalam", "Konkani"];
+const STATES = [
+  {n: "Delhi", min: 21, max: 32, lang: [], sim: 5, p: "200 MCQs, −0.25 per wrong answer. GK, English and law.", x: "Your main target. Age is counted on 1 January of the exam year."},
+  {n: "Haryana", min: 21, max: 42, lang: ["Hindi"], sim: 5, p: "125 MCQs with negative marking; English, GK and law, close to Delhi's paper.", x: "Hindi up to matric (Class 10) is required."},
+  {n: "Uttar Pradesh", min: 22, max: 35, lang: ["Hindi"], sim: 4, p: "Two objective papers: General Studies and Law, with negative marking.", x: "Thorough knowledge of Hindi in Devanagari script is required."},
+  {n: "Madhya Pradesh", min: 21, max: 35, lang: ["Hindi"], sim: 4, p: "Single objective paper of about 150 questions.", x: "MP has had extra entry conditions in past rules (practice or high LLB marks); read the notification closely."},
+  {n: "Uttarakhand", min: 22, max: 35, lang: ["Hindi"], sim: 4, p: "Objective paper on GK and law.", x: "Knowledge of Hindi in Devanagari script is required."},
+  {n: "Himachal Pradesh", min: 22, max: 35, lang: ["Hindi"], sim: 4, p: "Objective prelims on law, GK and English.", x: "Knowledge of Hindi and of HP's customs and dialects is expected."},
+  {n: "Rajasthan", min: 21, max: 40, lang: ["Hindi"], sim: 3, p: "100 MCQs: about 70 on law and 30 on Hindi and English language.", x: "Hindi in Devanagari plus knowledge of Rajasthani dialects and social customs."},
+  {n: "Bihar", min: 22, max: 35, lang: ["Hindi"], sim: 3, p: "Objective prelims on General Studies and law (BPSC).", x: "Bihar domicile affects reservation benefits, not basic eligibility."},
+  {n: "Chhattisgarh", min: 21, max: 35, lang: ["Hindi"], sim: 3, p: "Objective prelims on law with some GK.", x: "Knowledge of Hindi and local dialects is expected."},
+  {n: "Jharkhand", min: 22, max: 35, lang: ["Hindi"], sim: 3, p: "Objective prelims on law and GK (JPSC).", x: "Check the notification for any local-language paper."},
+  {n: "Punjab", min: 21, max: 37, lang: ["Punjabi"], sim: 5, p: "Same pattern as Haryana: 125 MCQs with negative marking.", x: "Punjabi up to matric (Class 10) is required."},
+  {n: "Jammu & Kashmir and Ladakh", min: null, max: null, lang: ["Urdu"], sim: 3, p: "Objective prelims.", x: "Knowledge of Urdu has been required."},
+  {n: "Maharashtra", min: null, max: null, lang: ["Marathi"], sim: 2, p: "Objective prelims (MPSC).", x: "Marathi is required."},
+  {n: "Gujarat", min: null, max: null, lang: ["Gujarati"], sim: 2, p: "Elimination test, objective.", x: "Gujarati is required."},
+  {n: "West Bengal", min: null, max: null, lang: ["Bengali"], sim: 2, p: "Objective prelims (WBPSC).", x: "Bengali (or Nepali for some areas) is required."},
+  {n: "Odisha", min: null, max: null, lang: ["Odia"], sim: 2, p: "Objective prelims (OPSC).", x: "Odia is required."},
+  {n: "Assam", min: null, max: null, lang: ["Assamese"], sim: 2, p: "Objective prelims.", x: "Assamese or a state language is required."},
+  {n: "Andhra Pradesh", min: null, max: null, lang: ["Telugu"], sim: 2, p: "Objective screening test.", x: "Telugu is required."},
+  {n: "Telangana", min: null, max: null, lang: ["Telugu"], sim: 2, p: "Objective screening test.", x: "Telugu (or Urdu in some notifications) is required."},
+  {n: "Tamil Nadu", min: null, max: null, lang: ["Tamil"], sim: 2, p: "Objective prelims (TNPSC).", x: "Tamil is required."},
+  {n: "Karnataka", min: null, max: null, lang: ["Kannada"], sim: 2, p: "Objective prelims.", x: "Kannada is required."},
+  {n: "Kerala", min: null, max: null, lang: ["Malayalam"], sim: 2, p: "Objective prelims.", x: "Malayalam is required."},
+  {n: "Goa", min: null, max: null, lang: ["Konkani", "Marathi"], sim: 2, p: "Objective prelims.", x: "Konkani (Marathi also accepted) is required."}
+];
+$("langs").innerHTML = LANGS.map(l => `<label><input type="checkbox" id="lg-${l}" value="${l}"${l === "English" || l === "Hindi" ? " checked" : ""}> ${l}</label>`).join("");
+const prof = () => ({dob: $("dob").value, asof: $("asof").value, prac: $("prac").value, cat: $("cat").value, langs: LANGS.filter(l => $("lg-" + l).checked)});
+const loadProf = p => { if (!p) return; if (p.dob) $("dob").value = p.dob; if (p.asof) $("asof").value = p.asof; if (p.prac != null) $("prac").value = p.prac; if (p.cat) $("cat").value = p.cat; if (p.langs) LANGS.forEach(l => $("lg-" + l).checked = p.langs.includes(l)); };
+const ageOn = (dob, on) => { const b = new Date(dob + "T00:00"), d = new Date(on + "T00:00"); let a = d.getFullYear() - b.getFullYear(); if (d.getMonth() < b.getMonth() || (d.getMonth() === b.getMonth() && d.getDate() < b.getDate())) a--; return a; };
+const renderStates = () => {
+  const P = prof(); S.prof = P; save();
+  const prac = parseFloat(P.prac) || 0;
+  $("practice-note").innerHTML = prac >= 1
+    ? `<b>Practice:</b> with ${esc(P.prac)} year(s) of practice you meet the one-year rule reported for notifications from 1 April 2027.`
+    : `<b>Practice:</b> as reported, notifications issued up to 31 March 2027 need no prior practice, and those from 1 April 2027 need one year. Apply to every notification that comes out before April 2027, and complete one year of practice for later ones. Verify against each notification.`;
+  $("practice-note").className = prac >= 1 ? "note blue" : "note";
+  const age = P.dob && P.asof ? ageOn(P.dob, P.asof) : null;
+  const rows = STATES.map(s => {
+    let st = "go", why = [];
+    const langOk = !s.lang.length || s.lang.some(l => P.langs.includes(l));
+    if (!langOk) { st = "no"; why.push("Needs " + s.lang.join(" or ")); }
+    if (s.max == null) { if (st === "go") st = "mid"; why.push("Age limit: see notification"); }
+    else if (age != null) {
+      if (age < s.min) { st = "no"; why.push(`Too young: minimum ${s.min}`); }
+      else if (age > s.max) { st = P.cat === "General" ? "no" : "mid"; why.push(`Over ${s.max}` + (P.cat === "General" ? "" : ": check category relaxation")); }
+      else if (s.max - age <= 1) why.push(`Age ${age}: last chance (limit ${s.max})`);
+      else why.push(`Age ${age} within ${s.min}–${s.max}`);
+    } else why.push(`Age ${s.min}–${s.max}`);
+    return {...s, st, why};
+  });
+  const rank = {go: 0, mid: 1, no: 2};
+  rows.sort((a, b) => (a.n === "Delhi" ? -1 : b.n === "Delhi" ? 1 : 0) || rank[a.st] - rank[b.st] || b.sim - a.sim);
+  const label = {go: "Can apply", mid: "Check", no: "Blocked"};
+  $("statecards").innerHTML = rows.map(s => `<div class="card ${s.st}"><h4>${esc(s.n)} <span class="pill ${s.st}">${label[s.st]}</span></h4>
+    <p><b>${esc(s.why.join(" · "))}</b></p><p>${esc(s.p)}</p><p class="muted">${esc(s.x)}</p>
+    <p class="muted">Closeness to Delhi's paper: ${"●".repeat(s.sim)}${"○".repeat(5 - s.sim)}</p></div>`).join("");
+};
+["dob", "asof", "prac", "cat"].forEach(id => $(id).addEventListener("input", renderStates));
+$("langs").addEventListener("change", renderStates);
+
+// ---------- exam & progress ----------
+const tot = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
+$("wbars").innerHTML = Object.entries(WEIGHTS).sort((a, b) => b[1] - a[1]).map(([k, w]) => `<div class="bar"><b>${esc(SUBJECTS[k])}</b><span><i style="width:${w / 14 * 100}%"></i></span><span style="background:none">~${Math.round(w / tot * 200)} Qs</span></div>`).join("");
+$("impgo").onclick = () => {
+  try {
+    const arr = JSON.parse($("imp").value); if (!Array.isArray(arr)) throw 0;
+    const ok = arr.filter(q => q && SUBJECTS[q.s] && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4)
+      .map((q, k) => ({id: "my-" + Date.now().toString(36) + k, s: q.s, t: String(q.t || ""), q: q.q, o: q.o.map(String), a: q.a, e: String(q.e || "No explanation given."), w: Array.isArray(q.w) ? q.w.map(x => String(x || "")) : [], hi: String(q.hi || ""), r: String(q.r || ""), tag: String(q.tag || ""), mine: 1}));
+    S.custom = (S.custom || []).concat(ok); save();
+    $("impmsg").textContent = `Added ${ok.length} of ${arr.length} questions.`; $("imp").value = "";
+  } catch (e) { $("impmsg").textContent = "That is not a valid JSON array in the format above."; }
+};
+const renderProgress = () => {
+  const n = Object.values(S.stats).reduce((a, s) => a + s.n, 0), c = Object.values(S.stats).reduce((a, s) => a + s.c, 0);
+  $("pstats").innerHTML = `<div><b>${S.rounds}</b>rounds played</div><div><b>${n}</b>questions answered</div><div><b>${n ? Math.round(c / n * 100) : 0}%</b>accuracy</div><div><b>${(S.marks || 0).toFixed(2)}</b>net marks (DJS scoring)</div><div><b>${Object.keys(S.wrong).length}</b>mistakes to revise</div><div><b>${pool().length}</b>questions in bank</div>`;
+  const rows = Object.keys(SUBJECTS).map(k => ({k, s: S.stats[k] || {c: 0, n: 0}}));
+  $("pbars").innerHTML = rows.map(({k, s}) => { const pc = s.n ? Math.round(s.c / s.n * 100) : 0; return `<div class="bar"><b>${esc(SUBJECTS[k])}</b><span><i class="${!s.n ? "" : pc < 50 ? "lo" : pc >= 75 ? "hi" : ""}" style="width:${pc}%"></i></span><span style="background:none">${s.n ? pc + "% of " + s.n : "–"}</span></div>`; }).join("");
+};
+let resetArm = false;
+$("reset").onclick = () => {
+  if (!resetArm) { resetArm = true; $("reset").textContent = "Tap again to confirm"; $("resetmsg").textContent = "This clears scores and the mistake list. Imported questions are kept."; return; }
+  S = {...S, stats: {}, wrong: {}, right2: {}, seen: {}, rounds: 0, answered: 0, marks: 0}; save(); resetArm = false;
+  $("reset").textContent = "Reset progress"; $("resetmsg").textContent = "Progress cleared."; renderProgress();
+};
+
+// ---------- routing ----------
+const VIEWS = ["practice", "states", "exam", "progress"];
+const route = () => {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "practice";
+  VIEWS.forEach(x => { $("v-" + x).hidden = x !== v; });
+  document.querySelectorAll("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (v === "progress") renderProgress();
+  if (v === "states") renderStates();
+};
+addEventListener("hashchange", route);
+
+// ---------- boot ----------
+const start = (d) => {
+  loadProf(S.prof);
+  setLang(S.lang || "en");
+  if (d && d.R && d.R.qs) { R = d.R; if (d.subj) $("subj").value = d.subj; R.phase === "sum" ? renderSum() : renderQ(); }
+  else newRound();
+  route();
+};
+window.claude?.hot?.snapshot?.(() => ({R, subj: $("subj").value}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+// Optional platform features: they light up only when the page runs as a Claude artifact.
+if (window.claude && window.claude.use) {
+  claude.use("sample").then(s => { if (s) { sample = s; $("ai-gen").hidden = false; if (R && R.phase === "fb") $("askbox").hidden = false; } }).catch(() => {});
+  claude.use("tts").then(t => { if (t) tts = t; }).catch(() => {});
+  Promise.all([claude.use("db"), claude.use("user")]).then(async ([d, u]) => {
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    const snap = await d.doc("data/users/" + id + "/progress").get();
+    db = d; uid = id;
+    if (snap.exists) { try { const r = JSON.parse(snap.data().json); if ((r.answered || 0) > (S.answered || 0)) { S = {...S, ...r}; save(); route(); } } catch (e) {} }
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
