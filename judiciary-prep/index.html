@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyaya: DJS prelims tutor</title>
-<meta name="claude:search" content="A whiteboard-style practice tutor for the Delhi Judicial Service preliminary exam. It asks three multiple-choice law questions per round, marks each answer with DJS negative marking, and explains why the right option is right and why a wrong pick is wrong, in English or Hindi, with an owl tutor that can read the explanation aloud. It includes the official 2017, 2018, 2019, 2022 and 2023 DJS prelims papers, with answers worked out and explained by Claude since no official key exists. It also has a state-wise civil judge eligibility checker, exam-pattern notes and a progress tracker.">
+<meta name="claude:search" content="A whiteboard-style practice tutor for the Delhi Judicial Service preliminary exam. It asks three multiple-choice law questions per round, marks each answer with DJS negative marking, and explains why the right option is right and why a wrong pick is wrong, in English or Hindi, with an owl tutor that can read the explanation aloud. It talks (auto-explains aloud, reads questions), takes spoken answers, and has a mains answer-writing mode marked by Claude. It includes the official 2017, 2018, 2019, 2022 and 2023 DJS prelims papers, with answers worked out and explained by Claude since no official key exists. It also has a state-wise civil judge eligibility checker, exam-pattern notes and a progress tracker.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@ header{color:var(--on);padding:14px 16px 0;max-width:1240px;margin:auto}
 .top h1 small{display:block;font:500 15px/1.3 Mukta,sans-serif;opacity:.85}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 nav a{color:var(--on);text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;white-space:nowrap;opacity:.85}
+@media(max-width:600px){nav a{padding:10px 9px;font-size:15px}}
 nav a[aria-current]{background:var(--board);color:var(--ink);opacity:1}
 main{max-width:1240px;margin:auto;padding:0 16px 40px}
 .sheet{background:var(--board);border-radius:0 18px 18px 18px;padding:20px;min-height:70vh;box-shadow:0 18px 40px #0003}
@@ -82,6 +83,13 @@ select,input[type=text],input[type=date],input[type=number],textarea{background:
 #owl .mouth{display:none}.mood-happy #owl .m-h,.mood-angry #owl .m-a,.mood- #owl .m-n,.mood-n #owl .m-n{display:block}
 .ask{width:100%;display:grid;gap:8px}
 .ask textarea{min-height:70px;width:100%}
+.talk{color:var(--red);font-weight:700;font-size:14px}
+.tutor.talking #owl{animation:bob .5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+.btn.on{background:var(--red);color:#fff}
+.mq{white-space:pre-wrap;font-size:17px;line-height:1.6;margin-top:10px}
+textarea.long{width:100%;min-height:240px;margin-top:6px}
+.mfb{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:14px;font-size:16px;margin-top:12px}
+.partial{font-style:italic;color:var(--soft);font-size:15px;min-height:1em}
 .answer{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;font-size:16px}
 .sum{text-align:center;padding:20px 0}
 .big{font:700 52px/1 Kalam,cursive;color:var(--blue)}
@@ -113,14 +121,14 @@ a{color:var(--blue)}
 .steps div{background:var(--chip);border-radius:12px;padding:12px}
 .steps b{display:block;font:700 20px/1.2 Kalam,cursive;color:var(--blue)}
 textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
-@media(max-width:860px){.tutor{order:-1;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}#owl{width:96px;height:96px;grid-row:1}.bubble{grid-column:2;grid-row:1;font-size:17px}.bubble:after{bottom:auto;top:50%;left:-12px;margin:-12px 0 0;border:12px solid transparent;border-right-color:var(--chip);border-left:0}.tutor>.row{grid-column:1/-1}.ask{grid-column:1/-1}}
+@media(max-width:860px){.tutor{order:-1;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}#owl{width:96px;height:96px;grid-row:1}.bubble{grid-column:2;grid-row:1;font-size:17px}.bubble:after{bottom:auto;top:50%;left:-12px;margin:-12px 0 0;border:12px solid transparent;border-right-color:var(--chip);border-left:0}.tutor>.row{grid-column:1/-1}.tutor>.row .btn{padding:8px 12px;font-size:15px}.ask{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>Nyaya <small>Delhi Judicial Service prelims tutor · 3 questions a round</small></h1>
+    <h1>Nyaya <small>Delhi Judicial Service tutor · prelims and mains</small></h1>
     <div class="seg" role="group" aria-label="Tutor language">
       <button type="button" id="lang-en" aria-pressed="true">English</button>
       <button type="button" id="lang-hi" aria-pressed="false">हिंदी</button>
@@ -128,6 +136,7 @@ textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
   </div>
   <nav aria-label="Sections">
     <a href="#practice" data-v="practice">Practice</a>
+    <a href="#mains" data-v="mains">Mains</a>
     <a href="#states" data-v="states">States</a>
     <a href="#exam" data-v="exam">DJS exam</a>
     <a href="#progress" data-v="progress">Progress</a>
@@ -166,15 +175,46 @@ textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
         <path class="mouth m-a" d="M86 142 Q100 130 114 142" stroke="#0b1a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
         <circle cx="56" cy="118" r="7" fill="#ff8fa3" opacity=".6"/><circle cx="144" cy="118" r="7" fill="#ff8fa3" opacity=".6"/>
       </svg>
-      <div class="row"><button type="button" class="btn ghost" id="speak" disabled>Listen</button></div>
-      <div class="ask" id="askbox" hidden>
+      <span class="talk" id="talk" hidden>● Talking</span>
+      <div class="row" style="justify-content:center">
+        <button type="button" class="btn ghost" id="readq">Read question</button>
+        <button type="button" class="btn ghost" id="speak" disabled>Explain aloud</button>
+        <button type="button" class="btn ghost" id="mic-ans" hidden>Answer by voice</button>
+        <button type="button" class="btn ghost" id="autotalk" aria-pressed="true">Auto-talk: on</button>
+      </div>
+      <p class="partial" id="heard"></p>
+
+    </aside>
+    <div class="ask" id="askbox" hidden>
         <label for="askq" class="muted">Ask Nyaya about this question</label>
         <textarea id="askq" placeholder="e.g. What is the difference between Section 10 and Section 11?"></textarea>
-        <button type="button" class="btn" id="askgo">Ask</button>
+        <div class="row"><button type="button" class="btn" id="askgo">Ask</button><button type="button" class="btn ghost" id="mic-ask" hidden>Speak</button></div>
         <div class="answer" id="ans" hidden></div>
       </div>
-    </aside>
   </div>
+</section>
+
+<section id="v-mains" hidden>
+  <h2><u>Mains answer writing</u></h2>
+  <p>Questions from the official DJS mains papers of 2017, 2018, 2019, 2022 and 2023. Write or dictate your answer, and Nyaya marks it like an examiner: score, what works, what is missing, which sections and cases to cite, and what has changed under current law.</p>
+  <div class="row">
+    <select id="my" aria-label="Year"></select>
+    <select id="mp" aria-label="Paper"></select>
+    <select id="mn" aria-label="Question"></select>
+    <button type="button" class="btn ghost" id="mrand">Random question</button>
+  </div>
+  <div class="board" style="margin-top:12px"><div class="bhead" id="mhead"></div><div class="mq" id="mq">Loading the mains papers...</div></div>
+  <label for="mans" style="display:block;margin-top:14px;font-weight:500">Your answer <span class="muted" id="mcount"></span></label>
+  <textarea id="mans" class="long" placeholder="Write your answer here, or tap Dictate and speak it."></textarea>
+  <p class="partial" id="mheard"></p>
+  <div class="row">
+    <button type="button" class="btn ghost" id="mmic" hidden>Dictate</button>
+    <button type="button" class="btn" id="meval">Check my answer</button>
+    <button type="button" class="btn ghost" id="mmodel">Show model answer</button>
+    <button type="button" class="btn ghost" id="mspeak" hidden>Read feedback aloud</button>
+  </div>
+  <div class="mfb" id="mfb" hidden></div>
+  <p class="muted" id="mnote" style="margin-top:10px">Text comes from the scanned papers and can contain small errors. Some questions are missing where the scan could not be split cleanly (fewest for 2017 Civil Law II and 2023 Criminal Law). Marking needs the page open in the Claude app.</p>
 </section>
 
 <section id="v-states" hidden>
@@ -214,7 +254,7 @@ textarea.code{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
   </ul>
   <h3>Past papers: the real questions</h3>
   <p>The official prelims papers for <b>2017, 2018, 2019, 2022 and 2023</b> (the five most recent the Delhi High Court has published on its <a href="https://delhihighcourt.nic.in/web/delhi-judicial-service">Delhi Judicial Service page</a>) are loaded into Practice: pick "Official DJS past papers" in the Subject menu. 927 of their 1,000 questions came out of the PDFs cleanly; the rest were too garbled to use.</p>
-  <p>The High Court publishes no answer key. When you answer a past-paper question, Nyaya (Claude) works out the answer, explains it, flags how it changes under BNS, BNSS and BSA, and saves it so it comes back in your mistake revision. This needs the page open in the Claude app. Questions in the practice bank are written on the same pattern from the bare acts, with answers checked by hand.</p>
+  <p>The High Court publishes no answer key. When you answer a past-paper question, Nyaya (Claude) works out the answer, explains it, flags how it changes under BNS, BNSS and BSA, and saves it so it comes back in your mistake revision. This needs the page open in the Claude app. The Mains tab has the descriptive questions from the same years' mains papers, marked by Nyaya. Questions in the practice bank are written on the same pattern from the bare acts, with answers checked by hand.</p>
   <h3>Add your own questions</h3>
   <p class="muted">Paste a JSON array. Each item: <code>{"s":"CPC","t":"topic","q":"question","o":["A","B","C","D"],"a":0,"e":"why correct","w":["","why B wrong","why C wrong","why D wrong"],"hi":"Hindi explanation","r":"S.10 CPC","tag":"DJS 2023 Q12"}</code>. Subject codes: <span id="codes"></span>.</p>
   <textarea class="code" id="imp" aria-label="Questions to import, as JSON"></textarea>
@@ -362,7 +402,7 @@ $("board").addEventListener("click", e => {
   const o = e.target.closest(".opt");
   if (o && R && R.phase === "q") { R.sel = +o.dataset.k; renderQ(); say(tx().pick); return; }
   if (e.target.id === "lock" && R.sel != null) lockIn();
-  if (e.target.id === "next") { if (R.i < R.qs.length - 1) { R.i++; R.phase = "q"; R.sel = null; renderQ(); say(tx().pick); } else finish(); }
+  if (e.target.id === "next") { stopSpeak(); if (R.i < R.qs.length - 1) { R.i++; R.phase = "q"; R.sel = null; renderQ(); say(tx().pick); } else finish(); }
   if (e.target.id === "again") newRound();
   if (e.target.id === "retry") { R.phase = "q"; R.sel = R.picks[R.i]; R.picks.length = R.i; lockIn(); }
 });
@@ -384,7 +424,9 @@ const lockIn = async () => {
   if (ok) { if (S.wrong[q.id]) { S.right2[q.id] = (S.right2[q.id] || 0) + 1; if (S.right2[q.id] >= 2) { delete S.wrong[q.id]; delete S.right2[q.id]; } } }
   else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; S.right2[q.id] = 0; }
   save(); renderQ();
-  say(pickOne(ok ? tx().right : tx().wrong), ok ? "happy" : "angry");
+  const line = pickOne(ok ? tx().right : tx().wrong);
+  say(line, ok ? "happy" : "angry");
+  if (S.auto !== false) speakOut(line + " " + explainText().replace(/^(Correct\. |Wrong\. |सही जवाब। |गलत जवाब। )/, ""));
 };
 const finish = () => { S.rounds++; save(); R.phase = "sum"; renderSum(); };
 const renderSum = () => {
@@ -398,27 +440,80 @@ const renderSum = () => {
 $("subj").onchange = newRound;
 
 // ---------- voice ----------
-let tts = null;
-const speakText = () => {
-  if (!R || R.phase !== "fb") return;
-  const q = R.qs[R.i], p = R.picks[R.i], ok = p === q.a, L = LB(q);
-  if (q.a == null) return;
-  let text;
-  if (S.lang === "hi" && q.hi) text = (ok ? "सही जवाब। " : `गलत जवाब। सही option ${L[q.a]} है। `) + q.hi;
-  else text = (ok ? "Correct. " : `Wrong. You chose ${L[p]}. ${(q.w && q.w[p]) || ""} The right answer is ${L[q.a]}. `) + q.e;
-  text = text.slice(0, 1990);
-  const lang = S.lang === "hi" ? "hi" : "en";
-  if (tts) { tts.speak(text, {language: lang}).catch(() => browserSpeak(text, lang)); return; }
+let tts = null, dict = null;
+const talking = on => { $("talk").hidden = !on; $("tutor").classList.toggle("talking", on); };
+const speakOut = (text, lang) => {
+  text = String(text || "").slice(0, 1990); if (!text) return;
+  lang = lang || (S.lang === "hi" ? "hi" : "en");
+  if (tts) { talking(true); tts.speak(text, {language: lang}).catch(() => {}).finally(() => talking(false)); return; }
   browserSpeak(text, lang);
 };
+const stopSpeak = () => { try { tts ? tts.stop() : speechSynthesis.cancel(); } catch (e) {} talking(false); };
 const browserSpeak = (text, lang) => {
   try {
     const u = new SpeechSynthesisUtterance(text); u.lang = lang === "hi" ? "hi-IN" : "en-IN";
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(lang === "hi" ? "hi" : "en-IN")); if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) { say("Voice is not available in this browser; read the explanation on the board."); }
+    u.onend = u.onerror = () => talking(false);
+    speechSynthesis.cancel(); talking(true); speechSynthesis.speak(u);
+  } catch (e) { talking(false); say("Voice is not available in this browser; read the explanation on the board."); }
 };
+const explainText = () => {
+  const q = R.qs[R.i], p = R.picks[R.i], ok = p === q.a, L = LB(q);
+  if (S.lang === "hi" && q.hi) return (ok ? "सही जवाब। " : `गलत जवाब। आपने ${L[p]} चुना, सही option ${L[q.a]} है। `) + q.hi + (q.now ? " " + q.now : "");
+  return (ok ? "Correct. " : `Wrong. You chose ${L[p]}. ${(q.w && q.w[p]) || ""} The right answer is ${L[q.a]}. `) + q.e + (q.now ? " Under current law: " + q.now : "");
+};
+const speakText = () => { if (R && R.phase === "fb" && R.qs[R.i].a != null) speakOut(explainText()); };
 $("speak").onclick = speakText;
+$("readq").onclick = () => {
+  if (!R || !R.qs[R.i]) return;
+  const q = R.qs[R.i], L = LB(q);
+  speakOut(q.q + ". " + q.o.map((o, k) => `Option ${L[k]}: ${o}.`).join(" "), "en");
+};
+const setAuto = on => { S.auto = on; save(); $("autotalk").setAttribute("aria-pressed", on); $("autotalk").textContent = "Auto-talk: " + (on ? "on" : "off"); if (!on) stopSpeak(); };
+$("autotalk").onclick = () => setAuto(!S.auto);
+
+// Speech to text: Claude's dictation inside the app, the browser's own recogniser elsewhere.
+const SR = !window.claude && (window.SpeechRecognition || window.webkitSpeechRecognition);
+let micTarget = null, micBtn = null, rec = null;
+const MIC = {"mic-ans": ["answer", "Answer by voice"], "mic-ask": ["ask", "Speak"], "mmic": ["mains", "Dictate"]};
+const micDone = () => { if (micBtn) { micBtn.classList.remove("on"); micBtn.textContent = MIC[micBtn.id][1]; } micTarget = null; micBtn = null; $("heard").textContent = ""; $("mheard").textContent = ""; };
+const parseOpt = t => {
+  t = " " + t.toLowerCase().replace(/[.,!?।"']/g, " ") + " ";
+  const W = [/ (a|ए|1|one|first|पहला|पहले|पहली|एक|ek|pehla|pahla) /, / (b|बी|2|two|second|दूसरा|दूसरी|दो|do|doosra|dusra) /, / (c|सी|3|three|third|तीसरा|तीसरी|तीन|teen|teesra) /, / (d|डी|4|four|fourth|चौथा|चौथी|चार|char|chautha) /];
+  const m = t.match(/(?:option|ऑप्शन|विकल्प|answer|उत्तर|जवाब)\s+(\S+)/);
+  if (m) for (let k = 0; k < 4; k++) if (W[k].test(" " + m[1] + " ")) return k;
+  for (let k = 0; k < 4; k++) if (W[k].test(t)) return k;
+  return null;
+};
+const onHeard = (text, final) => {
+  if (micTarget === "answer") {
+    $("heard").textContent = (final ? "Heard: " : "") + text;
+    if (!final) return;
+    const k = parseOpt(text);
+    if (k == null || !R || R.phase !== "q") { say(S.lang === "hi" ? "समझ नहीं आया। 'option B' या 'दूसरा' बोलो।" : "Didn't catch that. Say 'option B' or 'second'."); return; }
+    stopMic(); R.sel = k; renderQ(); lockIn();
+  } else if (micTarget === "ask" || micTarget === "mains") {
+    const box = $(micTarget === "ask" ? "askq" : "mans"), hint = $(micTarget === "ask" ? "heard" : "mheard");
+    if (!final) { hint.textContent = text; return; }
+    hint.textContent = ""; box.value = (box.value ? box.value.replace(/\s*$/, " ") : "") + text.trim();
+    box.dispatchEvent(new Event("input", {bubbles: true}));
+  }
+};
+const stopMic = () => { try { dict ? dict.stop() : rec && rec.stop(); } catch (e) {} micDone(); };
+Object.keys(MIC).forEach(id => $(id).addEventListener("click", e => {
+  if (micTarget) { const same = micBtn === e.currentTarget; stopMic(); if (same) return; }
+  micTarget = MIC[id][0]; micBtn = e.currentTarget; micBtn.classList.add("on"); micBtn.textContent = "Listening... tap to stop";
+  stopSpeak();
+  if (dict) { dict.start().catch(err => { micDone(); if (err && err.code === "not_granted") Object.keys(MIC).forEach(x => $(x).hidden = true); }); return; }
+  if (SR) {
+    rec = new SR(); rec.lang = S.lang === "hi" ? "hi-IN" : "en-IN"; rec.interimResults = true; rec.continuous = micTarget !== "answer";
+    rec.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) onHeard(ev.results[i][0].transcript, ev.results[i].isFinal); };
+    rec.onend = micDone; rec.onerror = micDone;
+    try { rec.start(); } catch (err) { micDone(); }
+  }
+}));
+const showMics = () => Object.keys(MIC).forEach(id => $(id).hidden = !(dict || SR));
+showMics();
 
 // ---------- AI (Claude) ----------
 let sample = null;
@@ -463,7 +558,7 @@ Explanation shown: ${q.e}
 Student's question: ${qtext}`;
   $("ans").hidden = false; $("ans").textContent = "Thinking...";
   $("askgo").disabled = true;
-  try { const r = await sample(prompt, {cache: false, onText: ({text}) => { $("ans").textContent = text; }}); $("ans").textContent = r.text; }
+  try { const r = await sample(prompt, {cache: false, onText: ({text}) => { $("ans").textContent = text; }}); $("ans").textContent = r.text; if (S.auto !== false) speakOut(r.text); }
   catch (e) { $("ans").textContent = e && e.code === "rate_limited" ? "Too many questions right now. Try again in a minute." : "Nyaya could not answer just now."; if (e && e.code === "not_granted") { sample = null; $("askbox").hidden = true; $("ai-gen").hidden = true; } }
   $("askgo").disabled = false;
 };
@@ -575,13 +670,74 @@ $("reset").onclick = () => {
 };
 
 // ---------- routing ----------
-const VIEWS = ["practice", "states", "exam", "progress"];
+// ---------- mains ----------
+let MAINS = null, MQ = null, MS = {};
+try { MS = JSON.parse(localStorage.getItem("nyaya.djs.mains") || "{}"); } catch (e) {}
+const saveMains = (id, rec) => { MS[id] = {...(MS[id] || {}), ...rec, at: Date.now()}; try { localStorage.setItem("nyaya.djs.mains", JSON.stringify(MS)); } catch (e) {} if (db && uid) { clearTimeout(saveMains.t); saveMains.t = setTimeout(() => db.doc("data/users/" + uid + "/lists/mains/" + id).set(MS[id]).catch(() => {}), 1200); } };
+const opts = (el, list, val) => { el.innerHTML = list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); if (val != null && list.some(x => String(x[0]) === String(val))) el.value = val; };
+const mFill = (keep) => {
+  const ys = [...new Set(MAINS.map(q => q.y))].sort((a, b) => b - a);
+  opts($("my"), ys.map(y => [y, "DJS Mains " + y]), keep && keep.y);
+  const y = +$("my").value, ps = [];
+  MAINS.filter(q => q.y === y).forEach(q => { if (!ps.some(p => p[0] === q.p)) ps.push([q.p, q.pn]); });
+  opts($("mp"), ps, keep && keep.p);
+  const qs = MAINS.filter(q => q.y === y && q.p === $("mp").value);
+  opts($("mn"), qs.map(q => [q.id, "Question " + q.n + (MS[q.id] && MS[q.id].fb ? " ✓" : "")]), keep && keep.id);
+  mShow();
+};
+const mShow = () => {
+  MQ = MAINS.find(q => q.id === $("mn").value); if (!MQ) return;
+  $("mhead").innerHTML = `<span><b>DJS Mains ${MQ.y}</b> · ${esc(MQ.pn)} · Question ${MQ.n}</span>`;
+  $("mq").textContent = MQ.t;
+  const r = MS[MQ.id] || {};
+  $("mans").value = r.ans || ""; mCount();
+  $("mfb").hidden = !r.fb; $("mfb").textContent = r.fb || ""; $("mspeak").hidden = !r.fb;
+  S.mlast = {y: MQ.y, p: MQ.p, id: MQ.id};
+};
+const mCount = () => { const n = ($("mans").value.match(/\S+/g) || []).length; $("mcount").textContent = n ? `· ${n} words` : ""; };
+$("my").onchange = () => mFill(); $("mp").onchange = () => mFill({y: +$("my").value, p: $("mp").value}); $("mn").onchange = mShow;
+$("mrand").onclick = () => { const q = MAINS[Math.floor(Math.random() * MAINS.length)]; mFill(q); };
+$("mans").addEventListener("input", () => { mCount(); if (MQ) saveMains(MQ.id, {ans: $("mans").value}); });
+const langLine = () => S.lang === "hi" ? "Write in simple Hindi (Devanagari), keeping legal terms, sections and case names in English." : "Write in clear English.";
+const mRun = async kind => {
+  if (!MQ) return;
+  if (!sample) { $("mfb").hidden = false; $("mfb").textContent = "Marking and model answers use Claude, which works when this page is opened in the Claude app."; return; }
+  const ans = $("mans").value.trim();
+  if (kind === "eval" && ans.split(/\s+/).length < 15) { $("mfb").hidden = false; $("mfb").textContent = S.lang === "hi" ? "पहले कम से कम कुछ lines लिखो या बोलो, फिर check करूँगी।" : "Write or dictate at least a few lines first, then I'll mark it."; return; }
+  const head = `Paper: Delhi Judicial Service Main (written) Examination ${MQ.y}, ${MQ.pn}. The question was extracted from a scanned paper and may contain OCR errors; read through them.\n\nQuestion ${MQ.n}:\n${MQ.t}\n\n`;
+  const law = "Apply the law in force when the paper was set, and say where the BNS, BNSS and BSA (in force from 1 July 2024), later amendments or Supreme Court rulings change the answer today. Be accurate about section numbers and case names; if unsure, say so.";
+  const prompt = kind === "eval"
+    ? head + `Candidate's answer:\n${ans}\n\nYou are a strict DJS mains examiner. Use the marks printed with the question; if none are shown, assume 10 per question. If the question has several parts or choices ("answer any six"), mark only what the candidate attempted and list what is left. ${law} ${langLine()} Plain text, no markdown symbols, under 450 words, with exactly these headings on their own lines:\nScore: x / y\nWhat works\nWhat is missing or wrong\nSections and cases to cite\nHow to structure it better\nUnder current law`
+    : head + `Write the answer a topper would write in the exam hall for this question, keeping to any word limit printed with it (if several sub-parts, answer each briefly; for "answer any N", answer N). Use headings, the governing provisions and leading cases. ${law} End with a 3-line memory hook. ${langLine()} Plain text, no markdown symbols, under 700 words.`;
+  const btn = $(kind === "eval" ? "meval" : "mmodel"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = kind === "eval" ? "Marking..." : "Writing...";
+  $("mfb").hidden = false; $("mfb").textContent = "Thinking..."; $("mspeak").hidden = true;
+  try {
+    const r = await sample(prompt, {cache: false, modelTier: "complex", onText: ({text}) => { $("mfb").textContent = text; }});
+    $("mfb").textContent = r.text; saveMains(MQ.id, kind === "eval" ? {fb: r.text, ans} : {model: r.text, fb: MS[MQ.id] && MS[MQ.id].fb || r.text});
+    $("mspeak").hidden = false;
+    if (S.auto !== false) speakOut(r.text.split(/\n\s*\n/).slice(0, 2).join(". "));
+  } catch (e) { $("mfb").textContent = e && e.code === "rate_limited" ? "Too many requests right now. Try again in a minute." : "Nyaya could not answer just now. Try again."; }
+  btn.disabled = false; btn.textContent = label;
+};
+$("meval").onclick = () => mRun("eval");
+$("mmodel").onclick = () => mRun("model");
+$("mspeak").onclick = () => speakOut($("mfb").textContent);
+const loadMains = () => {
+  if (MAINS) return;
+  MAINS = [];
+  fetch("mains.json").then(r => r.json()).then(d => { MAINS = d; mFill(S.mlast); }).catch(() => { MAINS = null; $("mq").textContent = "Could not load the mains papers."; });
+};
+
+const VIEWS = ["practice", "mains", "states", "exam", "progress"];
 const route = () => {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "practice";
   VIEWS.forEach(x => { $("v-" + x).hidden = x !== v; });
   document.querySelectorAll("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (v === "progress") renderProgress();
   if (v === "states") renderStates();
+  if (v === "mains") loadMains();
+  if (v !== "practice") stopSpeak();
 };
 addEventListener("hashchange", route);
 
@@ -589,7 +745,7 @@ addEventListener("hashchange", route);
 fetch("pyq.json").then(r => r.json()).then(d => { PYQ = d.map(q => ({...q, s: ""})); if ($("subj").value[0] === "Y" && (!R || !R.qs.length)) newRound(); }).catch(() => {});
 const start = (d) => {
   loadProf(S.prof);
-  setLang(S.lang || "en");
+  setLang(S.lang || "en"); setAuto(S.auto !== false);
   if (d && d.R && d.R.qs) { R = d.R; if (d.subj) $("subj").value = d.subj; R.phase === "sum" ? renderSum() : renderQ(); }
   else newRound();
   route();
@@ -600,12 +756,16 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 // Optional platform features: they light up only when the page runs as a Claude artifact.
 if (window.claude && window.claude.use) {
   claude.use("sample").then(s => { if (s) { sample = s; $("ai-gen").hidden = false; if (R && R.phase === "fb") $("askbox").hidden = false; } }).catch(() => {});
-  claude.use("tts").then(t => { if (t) tts = t; }).catch(() => {});
+  claude.use("tts").then(t => { if (t) { tts = t; try { t.onState(({state}) => talking(state === "speaking")); } catch (e) {} } }).catch(() => {});
+  claude.use("dictation").then(d => { if (!d) return; dict = d; showMics();
+    d.onPartial(({text}) => onHeard(text, false)); d.onFinal(({text}) => onHeard(text, true));
+    d.onState(({state}) => { if (state !== "listening" && micTarget) micDone(); }); }).catch(() => {});
   Promise.all([claude.use("db"), claude.use("user")]).then(async ([d, u]) => {
     if (!d || !u) return;
     const id = await u.id(); if (!id) return;
     const snap = await d.doc("data/users/" + id + "/progress").get();
     db = d; uid = id;
+    d.collection("data/users/" + id + "/lists/mains").get().then(c => { c.docs.forEach(x => { if (!MS[x.id] || (x.data().at || 0) > (MS[x.id].at || 0)) MS[x.id] = x.data(); }); try { localStorage.setItem("nyaya.djs.mains", JSON.stringify(MS)); } catch (e) {} }).catch(() => {});
     d.collection("data/users/" + id + "/lists/keys").get().then(c => { c.docs.forEach(x => { if (!KEYS[x.id]) KEYS[x.id] = x.data(); }); try { localStorage.setItem("nyaya.djs.keys", JSON.stringify(KEYS)); } catch (e) {} }).catch(() => {});
     if (snap.exists) { try { const r = JSON.parse(snap.data().json); if ((r.answered || 0) > (S.answered || 0)) { S = {...S, ...r}; save(); route(); } } catch (e) {} }
   }).catch(() => {});
