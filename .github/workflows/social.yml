@@ -1,0 +1,50 @@
+name: Social posts
+on:
+  schedule:
+    - cron: "43 1,4,7,10,13,16 * * *"   # every 3 hours, 7:13 am to 10:13 pm IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["social/voice/**", "social/photo.jpg", "social/posts.json", "social/config.json"]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: social
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg libfribidi0 && pip install -q pillow requests
+      - name: Read the news
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python social/news.py
+      - name: Find topics
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python social/topics.py
+      - name: Make cards and videos
+        run: python social/make.py
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social
+          git diff --cached --quiet || { git commit -qm "Social: update"; git pull -q --rebase; git push -q; }
+      - name: Publish
+        if: github.event_name != 'push'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          LI_TOKEN: ${{ secrets.LI_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python social/publish.py
+      - name: Save what was posted
+        if: always() && github.event_name != 'push'
+        run: |
+          git add social
+          git diff --cached --quiet || { git commit -qm "Social: posted"; git pull -q --rebase; git push -q; }
